@@ -435,14 +435,15 @@ section { position: relative; }
 .code .copy.done { color: var(--accent); border-color: var(--accent-2); }
 
 /* ---------- Download page ---------- */
-.dl-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; }
-@media (max-width: 900px) { .dl-steps { grid-template-columns: 1fr; } }
+.dl-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
+@media (max-width: 1000px) { .dl-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .dl-steps { grid-template-columns: 1fr; } }
 .dl-steps .card { counter-increment: step; }
 .dl-steps .card::after {
   content: counter(step, decimal-leading-zero);
   position: absolute; top: 24px; right: 26px; color: var(--line-2); font-size: 14px; font-weight: 600; letter-spacing: .08em;
 }
-.dl-steps h3 { font-size: 20px; }
+.dl-steps h3 { font-size: 20px; padding-right: 30px; }
 .dl-steps p { margin-top: 10px; color: var(--dim); font-size: 15.5px; }
 
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }

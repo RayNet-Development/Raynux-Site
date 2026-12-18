@@ -47,13 +47,13 @@ body = f'''<section class="hero">
 <div class="editions">
 {edition('Stable', 'Desktop', 'Based on Debian',
   'A calm, dependable desktop for everyday use. It changes slowly and keeps itself secure.',
-  [('Desktop', 'KDE Plasma'), ('Updates', 'Automatic'), ('Best for', 'Most people')], 0)}
+  [('Desktop', 'KDE Plasma'), ('Automatic updates', 'Security updates'), ('Best for', 'Most people')], 0)}
 {edition('Rolling', 'Desktop', 'Based on Arch Linux',
   'The same desktop, always up to date with the latest apps, drivers and features.',
-  [('Desktop', 'KDE Plasma'), ('Updates', 'Automatic'), ('Best for', 'Newer hardware, enthusiasts')], 1)}
+  [('Desktop', 'KDE Plasma'), ('Automatic updates', 'Everything'), ('Best for', 'Newer hardware, enthusiasts')], 1)}
 {edition('Stable', 'Server', 'Based on Debian',
   'A minimal server that’s locked down from the moment it’s installed.',
-  [('Desktop', 'None'), ('Updates', 'Automatic'), ('Best for', 'Servers and VPSs')], 2)}
+  [('Desktop', 'None'), ('Automatic updates', 'Security updates'), ('Best for', 'Servers and VPSs')], 2)}
 </div>
 </div>
 </section>
@@ -66,12 +66,12 @@ body = f'''<section class="hero">
 <p>Raynux leaves out the extras, so your system stays fast, quiet and easy to understand.</p>
 </div>
 <div class="features">
-{feature('layers', 'Just the essentials', 'A small set of apps that covers the basics. Add anything else you want, whenever you want.', 0)}
-{feature('eye-off', 'No tracking', 'Nothing on your system reports back. Telemetry is switched off everywhere, including in the browser.', 1)}
-{feature('box', 'Your choice of apps', 'Want an app store? Flatpak and Snap are one install away. Nothing is forced on you, and nothing is blocked.', 2)}
-{feature('refresh', 'Updates that take care of themselves', 'Raynux keeps itself up to date in the background, so you don’t have to think about it.', 3)}
-{feature('shield', 'Secure by default', 'The server edition comes locked down, with a firewall and safe settings already in place.', 4)}
-{feature('lock', 'Encryption built in', 'Protect your files by encrypting your whole disk, right from the installer.', 5)}
+{feature('layers', 'Just the essentials', 'A small set of apps that covers the basics, with no app store, mail suite or games preinstalled. Add anything else whenever you want.', 0)}
+{feature('eye-off', 'No tracking', 'Nothing on your system reports back. Telemetry is off in the desktop and in Firefox, and the installer doesn’t look up your location or upload logs.', 1)}
+{feature('box', 'Your choice of apps', 'Flatpak with the Discover app store, or Snap, are one install away. Neither is forced on you, and neither is blocked.', 2)}
+{feature('refresh', 'Automatic updates', 'Stable editions install security updates every day on their own. Rolling installs all updates daily, only while your computer is plugged in. You can change this or turn it off.', 3)}
+{feature('shield', 'Secure by default', 'The firewall is on from the start. The server edition also blocks root logins over SSH and comes with safer system settings.', 4)}
+{feature('lock', 'Encryption built in', 'Encrypt your whole disk with one tick in the installer. You’ll enter your password each time the computer starts.', 5)}
 </div>
 <div class="cta cta-after reveal">
 {mark('bgmark')}
@@ -92,7 +92,7 @@ body = f'''<section class="hero">
 <div class="section-head reveal">
 <span class="eyebrow">The desktop</span>
 <h2 id="box-h">What’s in the box</h2>
-<p>Everything you need on day one, and nothing you’ll want to uninstall.</p>
+<p>Everything you need on day one, and nothing you’ll want to uninstall. Both desktop editions come with the same apps.</p>
 </div>
 <div class="split">
 <div class="card box reveal" style="--i:0">
@@ -102,7 +102,7 @@ body = f'''<section class="hero">
 </div>
 <div class="card box out reveal" style="--i:1">
 <h3><span class="dot"></span>Left out</h3>
-<p>Still easy to install if you want them.</p>
+<p>Still easy to add. File search indexing is off to save battery and disk activity; you can turn it on in System Settings.</p>
 <ul class="chips">{''.join(f'<li>{x}</li>' for x in OUT)}</ul>
 </div>
 </div>
@@ -118,9 +118,12 @@ body = f'''<section class="hero">
 <div class="faq reveal">
 {faq('Which edition should I pick?', '<p>Most people should pick <strong>Stable Desktop</strong>. Choose <strong>Rolling Desktop</strong> if you want the newest software, or <strong>Stable Server</strong> for a server.</p>')}
 {faq('Is Raynux part of Debian or Arch Linux?', '<p>No. Raynux is an independent project built on top of them. It isn’t affiliated with or endorsed by either.</p>')}
+{faq('How do automatic updates work?', '<p><strong>Stable Desktop and Stable Server</strong> install security updates automatically every day. Other updates, like new app versions, are up to you: install them with your usual update command or app.</p><p><strong>Rolling Desktop</strong> installs all updates automatically once a day, but only when the computer is plugged in. You can switch it to download only, or turn it off. Restart soon after a kernel update, or some hardware may not work until you do.</p><p>The <a href="/docs#updates">install guide</a> shows how to update by hand and change these settings.</p>')}
 {faq('Can I still use apps made for Debian or Arch?', '<p>Yes. Raynux works with the same software and package sources as the system it’s based on.</p>')}
-{faq('Can I get an app store?', '<p>Yes. Raynux doesn’t include one, but you can add Flatpak (with the Discover app store) or Snap with a single install.</p>')}
-{faq('Does Raynux collect any data?', '<p>No. Raynux doesn’t track you, and telemetry is turned off in the desktop and the browser.</p>')}
+{faq('Can I get an app store?', '<p>Yes. Raynux doesn’t include one, but one command adds Flatpak, the Flathub app catalogue and the Discover app store. Discover can then also install your updates. Prefer Snap? That’s one command too. See <a href="/docs#apps">Getting more apps</a>.</p>')}
+{faq('Does Raynux collect any data?', '<p>No. Telemetry is turned off in the KDE desktop and in Firefox, and no usage statistics are collected. The installer doesn’t look up your location online and never uploads logs.</p>')}
+{faq('What do I need to run Raynux?', '<p>A 64-bit PC (Intel or AMD) and a USB stick of 4 GB or more. You can also try it in a virtual machine.</p>')}
+{faq('Why does my computer’s boot menu say “debian”?', '<p>That’s expected on Stable Desktop. To work with Secure Boot, Raynux uses Debian’s signed bootloader, which always shows up as “debian” in your computer’s boot menu. The menu that appears next says Raynux.</p>')}
 {faq('Is Raynux ready for everyday use?', '<p>Not quite yet. Raynux is still new and the installer is being tested. Try it on a spare computer or in a virtual machine first, and <a href="{REPO}/issues" rel="noopener">let us know</a> how it goes.</p>')}
 </div>
 </div>

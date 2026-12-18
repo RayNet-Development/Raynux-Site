@@ -39,7 +39,7 @@
 <div class="wrap">
 <span class="eyebrow">Download</span>
 <h1>Get Raynux</h1>
-<p>Pick an edition, put it on a USB stick, and start your computer from it. Raynux runs on most 64-bit PCs.</p>
+<p>Pick an edition, put it on a USB stick, and start your computer from it. You’ll need a 64-bit PC (Intel or AMD) and a USB stick of 4 GB or more.</p>
 <div class="notice" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg><p><b>Raynux is still new.</b> It’s a good idea to try it on a spare computer or in a virtual machine before installing it on your main one.</p></div>
 </div>
 </section>
@@ -78,16 +78,21 @@
 </div>
 <div class="dl-steps">
 <article class="card reveal" style="--i:0">
+<h3>Check the download</h3>
+<p>Recommended. Each download comes with a <code>SHA256SUMS</code> file that proves it arrived complete and untouched.</p>
+<p><a href="/docs#check">How to check it</a></p>
+</article>
+<article class="card reveal" style="--i:1">
 <h3>Put it on a USB stick</h3>
 <p>Use a free tool like balenaEtcher or Rufus to copy the download onto a USB stick. This erases whatever is on the stick.</p>
 <p><a href="/docs#usb">How to make the USB stick</a></p>
 </article>
-<article class="card reveal" style="--i:1">
+<article class="card reveal" style="--i:2">
 <h3>Start from the USB stick</h3>
 <p>Restart your computer and choose the USB stick from its boot menu. The desktop editions let you try Raynux first.</p>
 <p><a href="/docs#desktop">How to start from USB</a></p>
 </article>
-<article class="card reveal" style="--i:2">
+<article class="card reveal" style="--i:3">
 <h3>Install</h3>
 <p>When you’re ready, open the installer and follow the steps. It takes a few minutes.</p>
 <p><a href="/docs">Read the install guide</a></p>
@@ -108,10 +113,12 @@
 <tbody>
 <tr><td>Based on</td><td>Debian</td><td>Arch Linux</td><td>Debian</td></tr>
 <tr><td>New software</td><td>Tested and steady</td><td>As soon as it’s out</td><td>Tested and steady</td></tr>
-<tr><td>Automatic updates</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Installed automatically</td><td>Security updates, daily</td><td>All updates, daily, when plugged in</td><td>Security updates, daily</td></tr>
+<tr><td>Other updates</td><td>When you choose</td><td>Included above</td><td>When you choose</td></tr>
 <tr><td>Desktop and apps</td><td>Yes</td><td>Yes</td><td>No</td></tr>
-<tr><td>Disk encryption</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-<tr><td>Firewall</td><td>Yes</td><td>Yes</td><td>On by default</td></tr>
+<tr><td>Disk encryption</td><td>Optional, in the installer</td><td>Optional, in the installer</td><td>Optional, in the installer</td></tr>
+<tr><td>Firewall</td><td>On, blocks incoming connections</td><td>On, blocks incoming connections</td><td>On, only SSH allowed in</td></tr>
+<tr><td>Try before installing</td><td>Yes</td><td>Yes</td><td>No</td></tr>
 </tbody>
 </table>
 </div>
