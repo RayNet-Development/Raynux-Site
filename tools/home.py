@@ -27,20 +27,18 @@ body = f'''<section class="hero">
 <span class="word"><span>Raynux</span></span>
 <span class="by">By RayNet</span>
 </h1>
-<p class="lead">Linux with nothing you didn’t ask for.</p>
-<p class="sub">A clean, lightweight desktop and a secure server, with no tracking, no clutter and updates that look after themselves.</p>
+<p class="lead">Linux with nothing you didn’t ask for</p>
+<p class="sub">A clean, lightweight desktop and a secure server, with no tracking, no clutter and updates that look after themselves</p>
 <div class="btns">
 <a class="btn btn-primary" href="/download">{ICON['download']}Download Raynux</a>
 <a class="btn" href="/docs">{ICON['book']}Install guide</a>
 </div>
-<p class="meta">Free and open source · <a href="{REPO}" rel="noopener">Source on GitHub</a></p>
 </div>
 </section>
 
 <section class="section" id="editions" aria-labelledby="editions-h">
 <div class="wrap">
 <div class="section-head reveal">
-<span class="eyebrow">Editions</span>
 <h2 id="editions-h">Pick your edition</h2>
 <p>Stable editions change slowly and stay out of your way. Rolling gets the newest software as soon as it’s out.</p>
 </div>
@@ -61,9 +59,8 @@ body = f'''<section class="hero">
 <section class="section" id="debloated" aria-labelledby="debloated-h">
 <div class="wrap">
 <div class="section-head reveal">
-<span class="eyebrow">Debloated</span>
 <h2 id="debloated-h">Only what you need</h2>
-<p>Raynux leaves out the extras, so your system stays fast, quiet and easy to understand.</p>
+<p>Raynux leaves out the extras, so your system stays fast, quiet and easy to understand</p>
 </div>
 <div class="features">
 {feature('layers', 'Just the essentials', 'A small set of apps that covers the basics, with no app store, mail suite or games preinstalled. Add anything else whenever you want.', 0)}
@@ -90,7 +87,6 @@ body = f'''<section class="hero">
 <section class="section" aria-labelledby="box-h">
 <div class="wrap">
 <div class="section-head reveal">
-<span class="eyebrow">The desktop</span>
 <h2 id="box-h">What’s in the box</h2>
 <p>Everything you need on day one, and nothing you’ll want to uninstall. Both desktop editions come with the same apps.</p>
 </div>
@@ -112,11 +108,10 @@ body = f'''<section class="hero">
 <section class="section" id="faq" aria-labelledby="faq-h">
 <div class="wrap">
 <div class="section-head center reveal">
-<span class="eyebrow">Questions</span>
 <h2 id="faq-h">Frequently asked</h2>
 </div>
 <div class="faq reveal">
-{faq('Which edition should I pick?', '<p>Most people should pick <strong>Stable Desktop</strong>. Choose <strong>Rolling Desktop</strong> if you want the newest software, or <strong>Stable Server</strong> for a server.</p>')}
+{faq('Which edition should I pick?', f'<p>Most people should pick <strong>{rel("Stable")} Desktop</strong>. Choose <strong>{rel("Rolling")} Desktop</strong> if you want the newest software, or <strong>{rel("Stable")} Server</strong> for a server.</p>')}
 {faq('Is Raynux part of Debian or Arch Linux?', '<p>No. Raynux is an independent project built on top of them. It isn’t affiliated with or endorsed by either.</p>')}
 {faq('How do automatic updates work?', '<p><strong>Stable Desktop and Stable Server</strong> install security updates automatically every day. Other updates, like new app versions, are up to you: install them with your usual update command or app.</p><p><strong>Rolling Desktop</strong> installs all updates automatically once a day, but only when the computer is plugged in. You can switch it to download only, or turn it off. Restart soon after a kernel update, or some hardware may not work until you do.</p><p>The <a href="/docs#updates">install guide</a> shows how to update by hand and change these settings.</p>')}
 {faq('Can I still use apps made for Debian or Arch?', '<p>Yes. Raynux works with the same software and package sources as the system it’s based on.</p>')}

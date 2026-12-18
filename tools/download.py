@@ -11,7 +11,6 @@ def dl(id_, rel, name, sub, text, specs, i):
 
 body = f'''<section class="page-head">
 <div class="wrap">
-<span class="eyebrow">Download</span>
 <h1>Get Raynux</h1>
 <p>Pick an edition, put it on a USB stick, and start your computer from it. You’ll need a 64-bit PC (Intel or AMD) and a USB stick of 4 GB or more.</p>
 <div class="notice" role="note">{ICON['info']}<p><b>Raynux is still new.</b> It’s a good idea to try it on a spare computer or in a virtual machine before installing it on your main one.</p></div>
@@ -38,7 +37,6 @@ body = f'''<section class="page-head">
 <section class="section" id="verify" aria-labelledby="verify-h">
 <div class="wrap">
 <div class="section-head reveal">
-<span class="eyebrow">Next steps</span>
 <h2 id="verify-h">From download to desktop</h2>
 </div>
 <div class="dl-steps">
@@ -69,12 +67,11 @@ body = f'''<section class="page-head">
 <section class="section" aria-labelledby="compare-h">
 <div class="wrap">
 <div class="section-head reveal">
-<span class="eyebrow">Compare</span>
 <h2 id="compare-h">How the editions differ</h2>
 </div>
 <div class="table-wrap reveal">
 <table>
-<thead><tr><th scope="col"></th><th scope="col">Stable Desktop</th><th scope="col">Rolling Desktop</th><th scope="col">Stable Server</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">{rel("Stable")} Desktop</th><th scope="col">{rel("Rolling")} Desktop</th><th scope="col">{rel("Stable")} Server</th></tr></thead>
 <tbody>
 <tr><td>Based on</td><td>Debian</td><td>Arch Linux</td><td>Debian</td></tr>
 <tr><td>New software</td><td>Tested and steady</td><td>As soon as it’s out</td><td>Tested and steady</td></tr>

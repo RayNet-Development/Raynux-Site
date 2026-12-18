@@ -40,6 +40,9 @@ ICON = {
     'lock': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/></svg>',
 }
 
+def rel(r):
+    return f'<span class="rel {r.lower()}">{r}</span>'
+
 NAV = [('/#editions', 'Editions', 'home-ed'), ('/download', 'Download', 'download'), ('/docs', 'Install guide', 'docs')]
 
 def header(page):

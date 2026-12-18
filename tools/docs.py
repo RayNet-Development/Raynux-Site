@@ -17,9 +17,8 @@ def c(t): return f'<span class="c"># {t}</span>'
 
 body = f'''<section class="page-head">
 <div class="wrap">
-<span class="eyebrow">Install guide</span>
 <h1>Installing Raynux</h1>
-<p>From download to your new desktop, step by step.</p>
+<p>From download to your new desktop, step by step</p>
 </div>
 </section>
 
@@ -31,9 +30,9 @@ body = f'''<section class="page-head">
 <article class="prose">
 {sec(1, 'choose', 'Choose an edition', f"""
 <div class="edition-pick">
-<div><b>Stable Desktop</b><span>Calm and dependable. Security updates install on their own. The best choice for most people.</span></div>
-<div><b>Rolling Desktop</b><span>The same desktop, always with the latest software. All updates install on their own.</span></div>
-<div><b>Stable Server</b><span>A secure server with no desktop. Security updates install on their own.</span></div>
+<div><b>{rel("Stable")} Desktop</b><span>Calm and dependable. Security updates install on their own. The best choice for most people.</span></div>
+<div><b>{rel("Rolling")} Desktop</b><span>The same desktop, always with the latest software. All updates install on their own.</span></div>
+<div><b>{rel("Stable")} Server</b><span>A secure server with no desktop. Security updates install on their own.</span></div>
 </div>
 <p>All editions need a 64-bit PC (Intel or AMD). Not sure? Go with <strong>Stable Desktop</strong>, then grab it from the <a href="/download">download page</a>.</p>
 """)}
