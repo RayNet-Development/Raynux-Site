@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install guide · Raynux</title>
+<meta name="description" content="How to download, verify and install Raynux Desktop (Stable or Rolling) and Raynux Server, plus updates, Flatpak and first steps.">
+<meta name="theme-color" content="#0b0d10">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://linux.raynet.lol/docs">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Raynux">
+<meta property="og:title" content="Install guide · Raynux">
+<meta property="og:description" content="How to download, verify and install Raynux Desktop (Stable or Rolling) and Raynux Server, plus updates, Flatpak and first steps.">
+<meta property="og:url" content="https://linux.raynet.lol/docs">
+<meta property="og:image" content="https://linux.raynet.lol/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="mark" viewBox="0 0 295 294"><path fill="currentColor" d="M277.5 1.53421C260.1 3.73422 255.9 4.73422 253.2 7.13422C252.1 8.03421 228.3 36.4342 200.4 70.2342C166.2 111.534 147.5 133.234 143.5 136.434C131.1 146.434 126 148.234 74 160.834C47.9 167.134 20.7 173.734 13.5 175.534L0.5 178.834L0.2 207.534C0.1 223.434 0.2 236.334 0.6 236.334C0.9 236.334 22.2 223.234 47.9 207.134C73.5 191.134 96.2 177.334 98.3 176.634C103.4 174.834 107.9 175.834 112.4 179.434C119.3 185.234 119.4 183.934 106.2 241.234C99.7 269.334 94.6 292.534 94.8 292.834C95.1 293.134 109.7 293.334 127.2 293.334C152.3 293.334 159 293.034 159 292.034C159 291.334 154.5 268.334 149 240.834C138.3 187.434 137.6 181.334 140.5 169.834C142.8 160.734 148.3 150.434 154.2 144.134C158.7 139.334 188.2 115.734 277.9 45.5342C287.2 38.2342 291.7 34.0342 292.6 31.7342C294.1 28.1342 294.7 0.834198 293.3 0.0342102C292.8 -0.165802 285.8 0.53421 277.5 1.53421ZM191.7 14.4342C176.8 16.8342 171.2 19.2342 165.5 25.5342C161.3 30.1342 160.6 32.1342 147.5 71.2342C138 99.9342 133.3 112.634 131.7 114.134C129.2 116.534 124.8 118.334 121.8 118.334C120.3 118.334 22.2 81.1342 1.3 72.6342C0.3 72.2342 0 78.3342 0 101.034V130.034L10.8 130.634C16.7 130.934 42.7 132.234 68.6 133.434C114.4 135.634 115.9 135.634 122.4 133.934C131 131.534 139.7 125.934 144.1 119.734C147.9 114.434 209 13.9342 209 12.9342C209 12.0342 204.4 12.4342 191.7 14.4342ZM233.5 109.934C201.1 128.334 172.2 145.034 169.3 146.834C163.7 150.534 158.8 156.934 156.4 163.534C154.4 169.234 154.4 181.034 156.5 185.934C157.4 188.134 171 213.134 186.7 241.534L215.4 293.334H254.2C275.5 293.334 293 293.034 292.9 292.534C292.9 292.134 266 265.934 233.3 234.334C194.2 196.634 173.2 175.634 172.3 173.434C170.4 169.134 171.3 164.334 174.6 160.334C176.9 157.734 182.6 155.534 229.1 140.334C276.3 124.834 281.5 122.834 285.1 119.634C292.4 113.034 293.4 109.934 293.8 92.0342C294 83.4342 293.8 76.3342 293.4 76.3342C292.9 76.3342 266 91.4342 233.5 109.934Z"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<nav class="wrap" aria-label="Main">
+<a class="lockup-inline" href="/" aria-label="Raynux home"><svg viewBox="0 0 295 294" aria-hidden="true" focusable="false"><use href="#mark"/></svg><span><b>Raynux</b><small>By RayNet</small></span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span></span><span class="sr-only">Menu</span></button>
+<ul class="nav-links" id="nav-links"><li><a href="/#editions">Editions</a></li><li><a href="/download">Download</a></li><li><a href="/docs" aria-current="page">Install guide</a></li><li><a class="ext" href="https://github.com/RayNet-Development/RayNux" rel="noopener">GitHub</a></li></ul>
+</nav>
+</header>
+<main id="main">
+<section class="page-head">
+<div class="wrap">
+<span class="eyebrow">Install guide</span>
+<h1>Installing Raynux</h1>
+<p>From download to first boot, for all three editions.</p>
+</div>
+</section>
+
+<div class="wrap docs">
+<nav class="toc" aria-label="On this page">
+<p>On this page</p>
+<ol><li><a href="#choose">Choose an edition</a></li><li><a href="#verify">Download and verify</a></li><li><a href="#usb">Make a bootable USB</a></li><li><a href="#desktop">Install a desktop edition</a></li><li><a href="#server">Install the server edition</a></li><li><a href="#updates">Updates</a></li><li><a href="#apps">Flatpak and Snap</a></li><li><a href="#tweaks">Useful tweaks</a></li><li><a href="#help">Getting help</a></li></ol>
+</nav>
+<article class="prose">
+<section id="choose" aria-labelledby="choose-h"><h2 id="choose-h"><span class="n">01</span>Choose an edition</h2>
+<p>All three editions are for 64-bit x86 PCs. They differ in the base they follow and whether they have a desktop.</p>
+<div class="edition-pick">
+<div><b>Desktop (Stable)</b><span>Debian 13. Changes slowly; security updates install daily.</span></div>
+<div><b>Desktop (Rolling)</b><span>Arch Linux. The newest kernel, Plasma and apps, upgraded daily.</span></div>
+<div><b>Server</b><span>Debian 13, headless. SSH, firewall and hardening are on from the first boot.</span></div>
+</div>
+<p>Not sure? Start with <strong>Desktop (Stable)</strong>. Both desktop editions look and work the same.</p>
+</section>
+
+<section id="verify" aria-labelledby="verify-h"><h2 id="verify-h"><span class="n">02</span>Download and verify</h2>
+<p>Get the ISO for your edition from the <a href="/download">download page</a>, together with its <code>SHA256SUMS</code> file. Then check that the download is intact:</p>
+<div class="code"><pre><span class="c"># Linux: in the folder that holds the ISO and SHA256SUMS</span>
+<span class="p">$ </span>sha256sum -c SHA256SUMS --ignore-missing</pre></div>
+<p>On Windows, run <code>Get-FileHash .\raynux-*.iso</code> in PowerShell and compare the result with the line in <code>SHA256SUMS</code>. On macOS, use <code>shasum -a 256</code>.</p>
+</section>
+
+<section id="usb" aria-labelledby="usb-h"><h2 id="usb-h"><span class="n">03</span>Make a bootable USB</h2>
+<p>You need a USB stick of at least 4 GB. <strong>Writing the ISO erases everything on it.</strong></p>
+<h3>With a graphical tool</h3>
+<p>Any tool that writes raw disk images works: GNOME Disks (“Restore Disk Image”), KDE ISO Image Writer, balenaEtcher or Rufus (choose DD mode if it asks). You can also copy the ISO onto a Ventoy stick.</p>
+<h3>With dd on Linux</h3>
+<p>Find the stick’s device name first, and check it twice: <code>dd</code> overwrites whatever you point it at.</p>
+<div class="code"><pre><span class="p">$ </span>lsblk
+<span class="c"># replace /dev/sdX with your USB stick, not a partition like /dev/sdX1</span>
+<span class="p">$ </span>sudo dd if=raynux-desktop-debian-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress oflag=sync</pre></div>
+<div class="callout"><b>Trying it in a VM first?</b> Skip the USB stick and attach the ISO as a virtual CD/DVD drive in GNOME Boxes, virt-manager or VirtualBox. Give the VM at least 2 CPUs, 4 GB of memory and a 25 GB disk, and enable EFI if you can.</div>
+</section>
+
+<section id="desktop" aria-labelledby="desktop-h"><h2 id="desktop-h"><span class="n">04</span>Install a desktop edition</h2>
+<p>Both desktop editions use the same installer, Calamares, and the same steps.</p>
+<ol class="steps">
+<li><strong>Boot from the USB stick.</strong> Open your PC’s boot menu (often F12, F11, F8 or Esc right after power-on) and choose the stick. From the Raynux boot menu, pick the default entry.</li>
+<li><strong>Try the live session.</strong> You land on a Plasma desktop, logged in as the <code>live</code> user. Nothing is written to your disk yet, so check that Wi-Fi, sound and your display work.</li>
+<li><strong>Open “Install Raynux”</strong> from the desktop icon or the application launcher.</li>
+<li><strong>Welcome, Location and Keyboard.</strong> Choose your language, time zone and keyboard layout. The installer does not look up your location online.</li>
+<li><strong>Partitions.</strong> Erase a disk, install alongside another system, or partition manually. Tick <strong>Encrypt system</strong> for full-disk encryption with LUKS.</li>
+<li><strong>Users.</strong> Create your account and password.</li>
+<li><strong>Summary.</strong> Check everything, then click <strong>Install</strong>. When it finishes, restart and remove the USB stick.</li>
+</ol>
+<div class="callout"><b>Firmware entry says “debian”?</b> That’s expected on Desktop (Stable): GRUB is installed to <code>/EFI/debian</code> so Debian’s Secure Boot-signed bootloader works. The GRUB menu itself says Raynux.</div>
+<div class="callout warn"><b>Early release.</b> Installing from the ISOs is still being tested. Back up anything important before you install on real hardware.</div>
+</section>
+
+<section id="server" aria-labelledby="server-h"><h2 id="server-h"><span class="n">05</span>Install the server edition</h2>
+<p>The server ISO uses the Debian installer with a Raynux preseed. The preseed only answers Raynux-specific questions, so the installer never wipes a disk without asking.</p>
+<ol class="steps">
+<li><strong>Boot the ISO</strong> and choose <strong>Install</strong> from the boot menu. <strong>Rescue mode</strong> gives you a recovery shell for an existing system.</li>
+<li><strong>Answer the installer’s questions:</strong> language, keyboard, time zone, hostname, your user account, and partitioning.</li>
+<li><strong>Reboot</strong> into your new server and log in over SSH with the account you created.</li>
+</ol>
+<h3>What’s already set up</h3>
+<ul>
+<li>OpenSSH with root login disabled. Password login stays on until you add a key.</li>
+<li>The <code>ufw</code> firewall, denying all incoming connections except SSH.</li>
+<li>Daily security updates with <code>unattended-upgrades</code>.</li>
+<li>Conservative kernel and network hardening in <code>/etc/sysctl.d/90-raynux-hardening.conf</code>.</li>
+</ul>
+<h3>Switch SSH to keys only</h3>
+<p>From your own computer, copy your key to the server, then turn off password logins:</p>
+<div class="code"><pre><span class="p">$ </span>ssh-copy-id you@your-server
+<span class="c"># on the server:</span>
+<span class="p">$ </span>echo 'PasswordAuthentication no' | sudo tee /etc/ssh/sshd_config.d/10-local.conf
+<span class="p">$ </span>sudo systemctl reload ssh</pre></div>
+<p>Files in <code>sshd_config.d</code> are read in order and the first value wins, so <code>10-local.conf</code> overrides the Raynux defaults in <code>50-raynux.conf</code>.</p>
+<h3>Open a port</h3>
+<div class="code"><pre><span class="p">$ </span>sudo ufw allow 443/tcp
+<span class="p">$ </span>sudo ufw status</pre></div>
+</section>
+
+<section id="updates" aria-labelledby="updates-h"><h2 id="updates-h"><span class="n">06</span>Updates</h2>
+<h3>Stable (Desktop and Server)</h3>
+<p><code>unattended-upgrades</code> installs security updates every day. For everything else, use apt as usual:</p>
+<div class="code"><pre><span class="p">$ </span>sudo apt update && sudo apt full-upgrade</pre></div>
+<h3>Rolling (Desktop)</h3>
+<p><code>raynux-update.timer</code> runs a full upgrade once a day, but only when the computer is on AC power. It also updates system Flatpaks if Flatpak is installed. To upgrade now, or to see what’s pending:</p>
+<div class="code"><pre><span class="p">$ </span>sudo raynux-update
+<span class="p">$ </span>raynux-update --check</pre></div>
+<p>Choose how the timer behaves in <code>/etc/raynux/update.conf</code>:</p>
+<div class="code"><pre><span class="c"># install (default): download and install, download: download only, off: do nothing</span>
+RAYNUX_UPDATE_MODE=install</pre></div>
+<div class="callout"><b>Reboot soon after a kernel update.</b> Arch removes the running kernel’s modules, so hardware that needs a module that isn’t loaded yet may not work until you restart.</div>
+</section>
+
+<section id="apps" aria-labelledby="apps-h"><h2 id="apps-h"><span class="n">07</span>Flatpak and Snap</h2>
+<p>Neither is preinstalled, and neither is blocked. Raynux has two opt-in packages in its own repository:</p>
+<ul>
+<li><code>raynux-flatpak</code>: Flatpak, the Flathub remote (system-wide), and Discover with its Flatpak backend. Discover then also works as a graphical updater.</li>
+<li><code>raynux-snap</code>: snapd.</li>
+</ul>
+<div class="code"><pre><span class="c"># Stable</span>
+<span class="p">$ </span>sudo apt install raynux-flatpak
+<span class="c"># Rolling</span>
+<span class="p">$ </span>sudo pacman -S raynux-flatpak</pre></div>
+</section>
+
+<section id="tweaks" aria-labelledby="tweaks-h"><h2 id="tweaks-h"><span class="n">08</span>Useful tweaks</h2>
+<h3>Turn file search back on</h3>
+<p>Baloo file indexing is off by default. To turn it on, go to System Settings → Search → File Search, or run:</p>
+<div class="code"><pre><span class="p">$ </span>balooctl6 enable</pre></div>
+<h3>Check which Raynux you’re running</h3>
+<div class="code"><pre><span class="p">$ </span>cat /etc/os-release</pre></div>
+<p>You’ll see <code>NAME="Raynux Stable"</code> or <code>NAME="Raynux Rolling"</code>, with <code>ID_LIKE</code> set to <code>debian</code> or <code>arch</code>.</p>
+</section>
+
+<section id="help" aria-labelledby="help-h"><h2 id="help-h"><span class="n">09</span>Getting help</h2>
+<p>Found a bug, or something in this guide that doesn’t match what you see? <a href="https://github.com/RayNet-Development/RayNux/issues" rel="noopener">Open an issue on GitHub</a>. For anything else, email <a href="mailto:raynet@astermail.org">raynet@astermail.org</a>.</p>
+<p>Raynux is based on Debian and Arch Linux, so most of their documentation applies too, including the Debian Administrator’s Handbook and the ArchWiki.</p>
+</section>
+</article>
+</div>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="foot">
+<div class="about">
+<a class="lockup-small" href="/" aria-label="Raynux home"><svg viewBox="0 0 295 294" aria-hidden="true" focusable="false"><use href="#mark"/></svg><b>Raynux</b><small>By RayNet</small></a>
+<p>A debloated Linux distribution in three editions. Raynux is part of the <a href="https://raynet.lol">RayNet</a> network.</p>
+</div>
+<div><h2>Raynux</h2><ul>
+<li><a href="/#editions">Editions</a></li>
+<li><a href="/download">Download</a></li>
+<li><a href="/docs">Install guide</a></li>
+<li><a href="/#faq">FAQ</a></li>
+</ul></div>
+<div><h2>Project</h2><ul>
+<li><a href="https://github.com/RayNet-Development/RayNux" rel="noopener">Source code</a></li>
+<li><a href="https://github.com/RayNet-Development/RayNux/releases" rel="noopener">Releases</a></li>
+<li><a href="https://github.com/RayNet-Development/RayNux/issues" rel="noopener">Report an issue</a></li>
+<li><a href="https://github.com/RayNet-Development/RayNux/blob/main/LICENSE" rel="noopener">License (GPL-3.0+)</a></li>
+</ul></div>
+<div><h2>RayNet</h2><ul>
+<li><a href="https://raynet.lol">RayNet</a></li>
+<li><a href="https://vanguard.raynet.lol">Vanguard</a></li>
+<li><a href="mailto:raynet@astermail.org">Contact</a></li>
+</ul></div>
+</div>
+<div class="legal">
+<p>Raynux is an independent project based on Debian and Arch Linux, and is not affiliated with or endorsed by either.</p>
+<p>The RayNet logo and Raynux wallpapers are RayNet artwork.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>
