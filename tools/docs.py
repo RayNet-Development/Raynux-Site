@@ -127,6 +127,10 @@ body = f'''<section class="page-head">
 """)}
 
 {sec(8, 'tips', 'Good to know', f"""
+<h3>More wallpapers</h3>
+<p>Raynux comes with one wallpaper, also called Raynux. Four more are available as an optional extra: <strong>Rays</strong>, <strong>Tide</strong>, <strong>Ridges</strong> and <strong>Mist</strong>, a light one. To add them:</p>
+{code(f"{c('Stable')}\n{P}sudo apt install raynux-wallpapers-extra\n{c('Rolling')}\n{P}sudo pacman -S raynux-wallpapers-extra")}
+<p>Then right-click the desktop, choose <strong>Desktop and Wallpaper</strong>, and pick one. They show up as Raynux Rays, Raynux Tide, Raynux Ridges and Raynux Mist.</p>
 <h3>File search is off</h3>
 <p>To save battery and disk activity, the desktop doesn’t index your files in the background, so searching file contents won’t find much. To turn it on, open System Settings → Search → File Search, or run:</p>
 {code(f"{P}balooctl6 enable")}
