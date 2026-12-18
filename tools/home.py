@@ -3,15 +3,12 @@ from partials import *
 def feature(icon, title, text, i):
     return f'<article class="feature reveal" style="--i:{i}"><div class="ico">{ICON[icon]}</div><h3>{title}</h3><p>{text}</p></article>'
 
-def edition(tag, tagcls, name, sub, text, specs, file, i):
+def edition(rel, name, sub, text, specs, i):
     li = ''.join(f'<li><span>{k}</span><span>{v}</span></li>' for k, v in specs)
     return f'''<article class="card edition reveal" style="--i:{i}">
-<span class="tag {tagcls}">{tag}</span>
-<h3>{name}<small>{sub}</small></h3>
+<h3><span class="rel {rel.lower()}">{rel}</span> {name}<small>{sub}</small></h3>
 <p>{text}</p>
 <ul class="specs">{li}</ul>
-<div class="btns"><a class="btn btn-sm" href="/download#{file[0]}">{ICON['download']}Download</a></div>
-<p class="file">{file[1]}</p>
 </article>'''
 
 def faq(q, a):
@@ -48,18 +45,15 @@ body = f'''<section class="hero">
 <p>Pick the release model you want. Stable editions follow Debian 13 “trixie”; Rolling follows Arch Linux.</p>
 </div>
 <div class="editions">
-{edition('Stable', 'stable', 'Desktop', 'Raynux Stable 13, based on Debian',
+{edition('Stable', 'Desktop', 'Based on Debian 13 “trixie”',
   'The debloated Plasma 6 desktop on Debian stable. Changes slowly, gets security updates every day.',
-  [('Base', 'Debian 13 “trixie”'), ('Desktop', 'KDE Plasma 6'), ('Installer', 'Calamares'), ('Updates', 'unattended-upgrades')],
-  ('desktop-debian', 'raynux-desktop-debian-amd64.hybrid.iso'), 0)}
-{edition('Rolling', 'rolling', 'Desktop', 'Raynux Rolling, based on Arch Linux',
+  [('Desktop', 'KDE Plasma 6'), ('Installer', 'Calamares'), ('Updates', 'Security updates, daily')], 0)}
+{edition('Rolling', 'Desktop', 'Based on Arch Linux',
   'The same curated desktop on Arch, with the newest kernel, Plasma and apps as soon as they ship.',
-  [('Base', 'Arch Linux'), ('Desktop', 'KDE Plasma 6'), ('Installer', 'Calamares'), ('Updates', 'raynux-update, daily')],
-  ('desktop-arch', 'raynux-desktop-arch-*.iso'), 1)}
-{edition('Stable', 'stable', 'Server', 'Raynux Stable 13, based on Debian',
+  [('Desktop', 'KDE Plasma 6'), ('Installer', 'Calamares'), ('Updates', 'Full upgrade, daily')], 1)}
+{edition('Stable', 'Server', 'Based on Debian 13 “trixie”',
   'A headless Debian base with SSH, a firewall and kernel hardening set up before your first login.',
-  [('Base', 'Debian 13 “trixie”'), ('Desktop', 'None (headless)'), ('Installer', 'Debian installer'), ('Updates', 'unattended-upgrades')],
-  ('server', 'raynux-server-debian-amd64.hybrid.iso'), 2)}
+  [('Desktop', 'None (headless)'), ('Installer', 'Debian installer'), ('Updates', 'Security updates, daily')], 2)}
 </div>
 </div>
 </section>
@@ -78,6 +72,17 @@ body = f'''<section class="hero">
 {feature('refresh', 'Updates without an app store', 'Stable editions apply security updates daily. Rolling runs <code>raynux-update</code> on a daily timer, only when you’re on AC power.', 3)}
 {feature('shield', 'Hardened server defaults', 'Root SSH login is off, the firewall denies everything incoming except SSH, and conservative kernel and network sysctls are applied.', 4)}
 {feature('lock', 'Encrypted installs', 'The desktop installer offers full-disk encryption with LUKS, and the boot splash asks for your passphrase.', 5)}
+</div>
+<div class="cta cta-after reveal">
+{mark('bgmark')}
+<div>
+<h2>Try Raynux in a live session</h2>
+<p>Boot a desktop ISO from USB to try Plasma before you install. Nothing touches your disk until you start the installer.</p>
+</div>
+<div class="btns">
+<a class="btn btn-primary" href="/download">{ICON['download']}Download</a>
+<a class="btn" href="/docs">{ICON['book']}Read the guide</a>
+</div>
 </div>
 </div>
 </section>
@@ -131,29 +136,13 @@ body = f'''<section class="hero">
 <h2 id="faq-h">Frequently asked</h2>
 </div>
 <div class="faq reveal">
-{faq('Which edition should I pick?', '<p>For a desktop that changes rarely and just keeps working, pick <strong>Desktop (Stable)</strong>. If you want the newest kernel, Plasma and drivers, pick <strong>Desktop (Rolling)</strong>. For a headless machine or a VPS, pick <strong>Server</strong>.</p>')}
+{faq('Which edition should I pick?', '<p>For a desktop that changes rarely and just keeps working, pick <strong>Stable Desktop</strong>. If you want the newest kernel, Plasma and drivers, pick <strong>Rolling Desktop</strong>. For a headless machine or a VPS, pick <strong>Stable Server</strong>.</p>')}
 {faq('Is Raynux affiliated with Debian or Arch Linux?', '<p>No. Raynux is an independent project based on Debian and on Arch Linux. It is not affiliated with or endorsed by either project, and uses neither project’s logos.</p>')}
 {faq('Will software made for Debian or Arch work?', '<p>Yes. Installed systems identify as <code>raynux</code> with <code>ID_LIKE=debian</code> or <code>ID_LIKE=arch</code>, so tools that look for the base distribution keep working, and you use the normal <code>apt</code> or <code>pacman</code> repositories.</p>')}
 {faq('Can I install Flatpak, Snap or Discover?', '<p>Yes. Nothing is pinned or blocked. Install <code>raynux-flatpak</code> for Flatpak, Flathub and Discover (which then also works as a graphical updater), or <code>raynux-snap</code> for snapd.</p>')}
 {faq('Does Raynux collect any data?', '<p>No. KDE’s user feedback is disabled system-wide, Firefox telemetry and studies are turned off by policy, popularity-contest is never installed, and the installer does no GeoIP lookups and has no log upload.</p>')}
-{faq('Why does my firmware boot menu say “debian”?', '<p>On the Stable desktop, the installer puts GRUB in <code>/EFI/debian</code>, because Debian’s Secure Boot-signed GRUB expects that path. The GRUB menu itself shows Raynux.</p>')}
+{faq('Why does my firmware boot menu say “debian”?', '<p>On Stable Desktop, the installer puts GRUB in <code>/EFI/debian</code>, because Debian’s Secure Boot-signed GRUB expects that path. The GRUB menu itself shows Raynux.</p>')}
 {faq('Is Raynux ready for everyday use?', '<p>Raynux is young. All three ISOs build automatically, and both desktop ISOs boot to a live Plasma session. Installing from the ISOs is still being tested, so try it in a virtual machine or on a spare disk first, and <a href="{REPO}/issues" rel="noopener">report what you find</a>.</p>')}
-</div>
-</div>
-</section>
-
-<section class="section">
-<div class="wrap">
-<div class="cta reveal">
-{mark('bgmark')}
-<div>
-<h2>Try Raynux in a live session</h2>
-<p>Boot a desktop ISO from USB to try Plasma before you install. Nothing touches your disk until you start the installer.</p>
-</div>
-<div class="btns">
-<a class="btn btn-primary" href="/download">{ICON['download']}Download</a>
-<a class="btn" href="/docs">{ICON['book']}Read the guide</a>
-</div>
 </div>
 </div>
 </section>'''

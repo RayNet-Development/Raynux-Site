@@ -1,10 +1,9 @@
 from partials import *
 
-def dl(id_, tag, tagcls, name, sub, text, specs, file, i):
+def dl(id_, rel, name, sub, text, specs, file, i):
     li = ''.join(f'<li><span>{k}</span><span>{v}</span></li>' for k, v in specs)
     return f'''<article class="card edition reveal" id="{id_}" style="--i:{i}">
-<span class="tag {tagcls}">{tag}</span>
-<h3>{name}<small>{sub}</small></h3>
+<h3><span class="rel {rel.lower()}">{rel}</span> {name}<small>{sub}</small></h3>
 <p>{text}</p>
 <ul class="specs">{li}</ul>
 <div class="btns"><a class="btn btn-primary" href="{RELEASES}" rel="noopener">{ICON['download']}Download ISO</a></div>
@@ -24,17 +23,17 @@ body = f'''<section class="page-head">
 <div class="wrap">
 <h2 class="sr-only" id="pick-h">Choose an edition</h2>
 <div class="editions">
-{dl('desktop-debian', 'Stable', 'stable', 'Desktop', 'Raynux Stable 13, based on Debian',
+{dl('desktop-debian', 'Stable', 'Desktop', 'Based on Debian 13 “trixie”',
     'Debloated KDE Plasma 6 on Debian 13 “trixie”. Boots to a live session with an “Install Raynux” icon.',
-    [('Base', 'Debian 13'), ('Desktop', 'KDE Plasma 6'), ('Installer', 'Calamares'), ('Architecture', 'amd64')],
+    [('Desktop', 'KDE Plasma 6'), ('Installer', 'Calamares'), ('Architecture', 'amd64')],
     'raynux-desktop-debian-amd64.hybrid.iso', 0)}
-{dl('desktop-arch', 'Rolling', 'rolling', 'Desktop', 'Raynux Rolling, based on Arch Linux',
+{dl('desktop-arch', 'Rolling', 'Desktop', 'Based on Arch Linux',
     'The same curated desktop on Arch Linux, with new kernels, Plasma and apps as soon as Arch ships them.',
-    [('Base', 'Arch Linux'), ('Desktop', 'KDE Plasma 6'), ('Installer', 'Calamares'), ('Architecture', 'x86_64')],
+    [('Desktop', 'KDE Plasma 6'), ('Installer', 'Calamares'), ('Architecture', 'x86_64')],
     'raynux-desktop-arch-*.iso', 1)}
-{dl('server', 'Stable', 'stable', 'Server', 'Raynux Stable 13, based on Debian',
+{dl('server', 'Stable', 'Server', 'Based on Debian 13 “trixie”',
     'Headless Debian with SSH, ufw and sysctl hardening. Installs with the Debian installer and a Raynux preseed.',
-    [('Base', 'Debian 13'), ('Desktop', 'None'), ('Installer', 'Debian installer'), ('Architecture', 'amd64')],
+    [('Desktop', 'None'), ('Installer', 'Debian installer'), ('Architecture', 'amd64')],
     'raynux-server-debian-amd64.hybrid.iso', 2)}
 </div>
 </div>
@@ -75,7 +74,7 @@ body = f'''<section class="page-head">
 </div>
 <div class="table-wrap reveal">
 <table>
-<thead><tr><th scope="col"></th><th scope="col">Desktop (Stable)</th><th scope="col">Desktop (Rolling)</th><th scope="col">Server</th></tr></thead>
+<thead><tr><th scope="col"></th><th scope="col">Stable Desktop</th><th scope="col">Rolling Desktop</th><th scope="col">Stable Server</th></tr></thead>
 <tbody>
 <tr><td>Identifies as</td><td>Raynux Stable 13</td><td>Raynux Rolling</td><td>Raynux Stable 13</td></tr>
 <tr><td>Package manager</td><td><code>apt</code></td><td><code>pacman</code></td><td><code>apt</code></td></tr>

@@ -45,19 +45,6 @@
     });
   });
 
-  // Hero mark: replay the sweep on hover once the intro has finished.
-  const mark = document.querySelector('.mark[data-animate]');
-  if (mark && !reduced) {
-    let ready = false;
-    setTimeout(() => { ready = true; }, 2000);
-    const target = mark.closest('a, .lockup') || mark;
-    target.addEventListener('pointerenter', () => {
-      if (!ready || mark.classList.contains('replay')) return;
-      mark.classList.add('replay');
-      setTimeout(() => mark.classList.remove('replay'), 1700);
-    });
-  }
-
   // Copy buttons on code blocks.
   document.querySelectorAll('.code').forEach((block) => {
     const pre = block.querySelector('pre');

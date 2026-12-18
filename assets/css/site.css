@@ -224,7 +224,6 @@ code, kbd, pre { font-family: var(--mono); font-size: .9em; }
 }
 .lockup .mark {
   width: clamp(88px, 14vw, 132px); height: auto; overflow: visible; color: #fff;
-  filter: drop-shadow(0 12px 40px rgb(115 169 190 / .35));
 }
 .lockup .word {
   display: block; overflow: hidden;
@@ -260,14 +259,7 @@ code, kbd, pre { font-family: var(--mono); font-size: .9em; }
   stroke-dasharray: 1 2; stroke-dashoffset: 1;
   animation: draw 1.6s var(--ease) .3s forwards;
 }
-.mark.replay .stroke { animation: sweep 1.65s linear forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes sweep {
-  0% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.55, 0, .8, .6); }
-  36% { stroke-dashoffset: -1; animation-timing-function: linear; }
-  45% { stroke-dashoffset: -2; animation-timing-function: var(--ease); }
-  100% { stroke-dashoffset: -3; }
-}
 
 .hero .lead {
   max-width: 34ch; margin-top: clamp(32px, 5vw, 48px);
@@ -319,14 +311,9 @@ section { position: relative; }
 .card:hover { border-color: #2f3a44; translate: 0 -3px; }
 .card:hover::before { opacity: 1; }
 
-.edition .tag {
-  align-self: flex-start;
-  padding: 4px 10px; border: 1px solid var(--line-2); border-radius: 999px;
-  color: var(--soft); font-size: 12px; font-weight: 500; letter-spacing: .04em;
-}
-.edition .tag.stable { border-color: rgb(115 169 190 / .4); color: var(--accent); }
-.edition .tag.rolling { border-color: rgb(180 207 217 / .35); color: var(--mist); }
-.edition h3 { margin-top: 22px; font-size: 26px; }
+.edition h3 { font-size: 28px; }
+.edition h3 .rel { color: var(--accent); }
+.edition h3 .rel.rolling { color: #8fd1bd; }
 .edition h3 small { display: block; margin-top: 4px; color: var(--dim); font-size: 15px; font-weight: 500; letter-spacing: 0; }
 .edition p { margin-top: 14px; color: var(--dim); }
 .specs { display: grid; gap: 0; margin: 22px 0 0; padding: 0; list-style: none; font-size: 15px; }
@@ -425,6 +412,7 @@ section { position: relative; }
 @media (max-width: 760px) { .cta { grid-template-columns: 1fr; } }
 .cta h2 { font-size: clamp(28px, 4vw, 44px); }
 .cta p { margin-top: 12px; color: var(--soft); max-width: 48ch; }
+.cta-after { margin-top: 18px; }
 .cta .bgmark { position: absolute; right: -40px; bottom: -70px; z-index: -1; width: 300px; color: #fff; opacity: .05; transform: rotate(-10deg); }
 
 /* ---------- Page header (inner pages) ---------- */

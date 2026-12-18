@@ -32,11 +32,11 @@ body = f'''<section class="page-head">
 {sec(1, 'choose', 'Choose an edition', f"""
 <p>All three editions are for 64-bit x86 PCs. They differ in the base they follow and whether they have a desktop.</p>
 <div class="edition-pick">
-<div><b>Desktop (Stable)</b><span>Debian 13. Changes slowly; security updates install daily.</span></div>
-<div><b>Desktop (Rolling)</b><span>Arch Linux. The newest kernel, Plasma and apps, upgraded daily.</span></div>
-<div><b>Server</b><span>Debian 13, headless. SSH, firewall and hardening are on from the first boot.</span></div>
+<div><b>Stable Desktop</b><span>Debian 13. Changes slowly; security updates install daily.</span></div>
+<div><b>Rolling Desktop</b><span>Arch Linux. The newest kernel, Plasma and apps, upgraded daily.</span></div>
+<div><b>Stable Server</b><span>Debian 13, headless. SSH, firewall and hardening are on from the first boot.</span></div>
 </div>
-<p>Not sure? Start with <strong>Desktop (Stable)</strong>. Both desktop editions look and work the same.</p>
+<p>Not sure? Start with <strong>Stable Desktop</strong>. Both desktop editions look and work the same.</p>
 """)}
 
 {sec(2, 'verify', 'Download and verify', f"""
@@ -66,7 +66,7 @@ body = f'''<section class="page-head">
 <li><strong>Users.</strong> Create your account and password.</li>
 <li><strong>Summary.</strong> Check everything, then click <strong>Install</strong>. When it finishes, restart and remove the USB stick.</li>
 </ol>
-<div class="callout"><b>Firmware entry says “debian”?</b> That’s expected on Desktop (Stable): GRUB is installed to <code>/EFI/debian</code> so Debian’s Secure Boot-signed bootloader works. The GRUB menu itself says Raynux.</div>
+<div class="callout"><b>Firmware entry says “debian”?</b> That’s expected on Stable Desktop: GRUB is installed to <code>/EFI/debian</code> so Debian’s Secure Boot-signed bootloader works. The GRUB menu itself says Raynux.</div>
 <div class="callout warn"><b>Early release.</b> Installing from the ISOs is still being tested. Back up anything important before you install on real hardware.</div>
 """)}
 

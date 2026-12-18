@@ -62,28 +62,19 @@
 </div>
 <div class="editions">
 <article class="card edition reveal" style="--i:0">
-<span class="tag stable">Stable</span>
-<h3>Desktop<small>Raynux Stable 13, based on Debian</small></h3>
+<h3><span class="rel stable">Stable</span> Desktop<small>Based on Debian 13 “trixie”</small></h3>
 <p>The debloated Plasma 6 desktop on Debian stable. Changes slowly, gets security updates every day.</p>
-<ul class="specs"><li><span>Base</span><span>Debian 13 “trixie”</span></li><li><span>Desktop</span><span>KDE Plasma 6</span></li><li><span>Installer</span><span>Calamares</span></li><li><span>Updates</span><span>unattended-upgrades</span></li></ul>
-<div class="btns"><a class="btn btn-sm" href="/download#desktop-debian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download</a></div>
-<p class="file">raynux-desktop-debian-amd64.hybrid.iso</p>
+<ul class="specs"><li><span>Desktop</span><span>KDE Plasma 6</span></li><li><span>Installer</span><span>Calamares</span></li><li><span>Updates</span><span>Security updates, daily</span></li></ul>
 </article>
 <article class="card edition reveal" style="--i:1">
-<span class="tag rolling">Rolling</span>
-<h3>Desktop<small>Raynux Rolling, based on Arch Linux</small></h3>
+<h3><span class="rel rolling">Rolling</span> Desktop<small>Based on Arch Linux</small></h3>
 <p>The same curated desktop on Arch, with the newest kernel, Plasma and apps as soon as they ship.</p>
-<ul class="specs"><li><span>Base</span><span>Arch Linux</span></li><li><span>Desktop</span><span>KDE Plasma 6</span></li><li><span>Installer</span><span>Calamares</span></li><li><span>Updates</span><span>raynux-update, daily</span></li></ul>
-<div class="btns"><a class="btn btn-sm" href="/download#desktop-arch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download</a></div>
-<p class="file">raynux-desktop-arch-*.iso</p>
+<ul class="specs"><li><span>Desktop</span><span>KDE Plasma 6</span></li><li><span>Installer</span><span>Calamares</span></li><li><span>Updates</span><span>Full upgrade, daily</span></li></ul>
 </article>
 <article class="card edition reveal" style="--i:2">
-<span class="tag stable">Stable</span>
-<h3>Server<small>Raynux Stable 13, based on Debian</small></h3>
+<h3><span class="rel stable">Stable</span> Server<small>Based on Debian 13 “trixie”</small></h3>
 <p>A headless Debian base with SSH, a firewall and kernel hardening set up before your first login.</p>
-<ul class="specs"><li><span>Base</span><span>Debian 13 “trixie”</span></li><li><span>Desktop</span><span>None (headless)</span></li><li><span>Installer</span><span>Debian installer</span></li><li><span>Updates</span><span>unattended-upgrades</span></li></ul>
-<div class="btns"><a class="btn btn-sm" href="/download#server"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download</a></div>
-<p class="file">raynux-server-debian-amd64.hybrid.iso</p>
+<ul class="specs"><li><span>Desktop</span><span>None (headless)</span></li><li><span>Installer</span><span>Debian installer</span></li><li><span>Updates</span><span>Security updates, daily</span></li></ul>
 </article>
 </div>
 </div>
@@ -103,6 +94,17 @@
 <article class="feature reveal" style="--i:3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8m0-4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16m0 4v-4h-4"/></svg></div><h3>Updates without an app store</h3><p>Stable editions apply security updates daily. Rolling runs <code>raynux-update</code> on a daily timer, only when you’re on AC power.</p></article>
 <article class="feature reveal" style="--i:4"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></div><h3>Hardened server defaults</h3><p>Root SSH login is off, the firewall denies everything incoming except SSH, and conservative kernel and network sysctls are applied.</p></article>
 <article class="feature reveal" style="--i:5"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/></svg></div><h3>Encrypted installs</h3><p>The desktop installer offers full-disk encryption with LUKS, and the boot splash asks for your passphrase.</p></article>
+</div>
+<div class="cta cta-after reveal">
+<svg class="bgmark" viewBox="0 0 295 294" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
+<div>
+<h2>Try Raynux in a live session</h2>
+<p>Boot a desktop ISO from USB to try Plasma before you install. Nothing touches your disk until you start the installer.</p>
+</div>
+<div class="btns">
+<a class="btn btn-primary" href="/download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download</a>
+<a class="btn" href="/docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>Read the guide</a>
+</div>
 </div>
 </div>
 </section>
@@ -156,29 +158,13 @@
 <h2 id="faq-h">Frequently asked</h2>
 </div>
 <div class="faq reveal">
-<details><summary>Which edition should I pick?<span class="pm" aria-hidden="true"></span></summary><div class="answer"><p>For a desktop that changes rarely and just keeps working, pick <strong>Desktop (Stable)</strong>. If you want the newest kernel, Plasma and drivers, pick <strong>Desktop (Rolling)</strong>. For a headless machine or a VPS, pick <strong>Server</strong>.</p></div></details>
+<details><summary>Which edition should I pick?<span class="pm" aria-hidden="true"></span></summary><div class="answer"><p>For a desktop that changes rarely and just keeps working, pick <strong>Stable Desktop</strong>. If you want the newest kernel, Plasma and drivers, pick <strong>Rolling Desktop</strong>. For a headless machine or a VPS, pick <strong>Stable Server</strong>.</p></div></details>
 <details><summary>Is Raynux affiliated with Debian or Arch Linux?<span class="pm" aria-hidden="true"></span></summary><div class="answer"><p>No. Raynux is an independent project based on Debian and on Arch Linux. It is not affiliated with or endorsed by either project, and uses neither project’s logos.</p></div></details>
 <details><summary>Will software made for Debian or Arch work?<span class="pm" aria-hidden="true"></span></summary><div class="answer"><p>Yes. Installed systems identify as <code>raynux</code> with <code>ID_LIKE=debian</code> or <code>ID_LIKE=arch</code>, so tools that look for the base distribution keep working, and you use the normal <code>apt</code> or <code>pacman</code> repositories.</p></div></details>
 <details><summary>Can I install Flatpak, Snap or Discover?<span class="pm" aria-hidden="true"></span></summary><div class="answer"><p>Yes. Nothing is pinned or blocked. Install <code>raynux-flatpak</code> for Flatpak, Flathub and Discover (which then also works as a graphical updater), or <code>raynux-snap</code> for snapd.</p></div></details>
 <details><summary>Does Raynux collect any data?<span class="pm" aria-hidden="true"></span></summary><div class="answer"><p>No. KDE’s user feedback is disabled system-wide, Firefox telemetry and studies are turned off by policy, popularity-contest is never installed, and the installer does no GeoIP lookups and has no log upload.</p></div></details>
-<details><summary>Why does my firmware boot menu say “debian”?<span class="pm" aria-hidden="true"></span></summary><div class="answer"><p>On the Stable desktop, the installer puts GRUB in <code>/EFI/debian</code>, because Debian’s Secure Boot-signed GRUB expects that path. The GRUB menu itself shows Raynux.</p></div></details>
+<details><summary>Why does my firmware boot menu say “debian”?<span class="pm" aria-hidden="true"></span></summary><div class="answer"><p>On Stable Desktop, the installer puts GRUB in <code>/EFI/debian</code>, because Debian’s Secure Boot-signed GRUB expects that path. The GRUB menu itself shows Raynux.</p></div></details>
 <details><summary>Is Raynux ready for everyday use?<span class="pm" aria-hidden="true"></span></summary><div class="answer"><p>Raynux is young. All three ISOs build automatically, and both desktop ISOs boot to a live Plasma session. Installing from the ISOs is still being tested, so try it in a virtual machine or on a spare disk first, and <a href="{REPO}/issues" rel="noopener">report what you find</a>.</p></div></details>
-</div>
-</div>
-</section>
-
-<section class="section">
-<div class="wrap">
-<div class="cta reveal">
-<svg class="bgmark" viewBox="0 0 295 294" aria-hidden="true" focusable="false"><use href="#mark"/></svg>
-<div>
-<h2>Try Raynux in a live session</h2>
-<p>Boot a desktop ISO from USB to try Plasma before you install. Nothing touches your disk until you start the installer.</p>
-</div>
-<div class="btns">
-<a class="btn btn-primary" href="/download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>Download</a>
-<a class="btn" href="/docs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>Read the guide</a>
-</div>
 </div>
 </div>
 </section>
