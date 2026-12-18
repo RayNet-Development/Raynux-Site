@@ -24,7 +24,7 @@
   }
 
   // Reveal on scroll.
-  const revealables = document.querySelectorAll('.reveal, .showcase');
+  const revealables = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !reduced) {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {

@@ -36,10 +36,9 @@ Import the repository with the **Other** framework preset. Leave the build comma
 
 ## Assets
 
-- Logo: the RayNet logo from `RayNux/assets/logo/Logo.svg`.
-- Wallpapers: Raynux wallpapers from `RayNux/assets/`, converted to WebP. The RayNet logo and Raynux wallpapers are RayNet artwork.
+- Logo: the RayNet logo from `RayNux/assets/logo/Logo.svg`. It is RayNet artwork.
 - Font: [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk) (SIL Open Font License, see `assets/fonts/OFL.txt`), self-hosted.
 
 ## License
 
-The website code is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): you can reuse and adapt it for non-commercial purposes if you credit RayNet. The RayNet logo and Raynux wallpapers are not covered and stay all rights reserved; the font is under the SIL Open Font License. See [`LICENSE`](LICENSE) for details.
+The website code is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): you can reuse and adapt it for non-commercial purposes if you credit RayNet. The RayNet logo is not covered and stays all rights reserved; the font is under the SIL Open Font License. See [`LICENSE`](LICENSE) for details.

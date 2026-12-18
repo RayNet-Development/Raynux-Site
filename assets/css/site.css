@@ -358,26 +358,6 @@ section { position: relative; }
 .box.out .chips li { color: var(--dim); text-decoration: line-through; text-decoration-color: rgb(138 145 155 / .6); }
 .box.out .chips li:hover { color: var(--soft); }
 
-/* ---------- Showcase ---------- */
-.showcase { position: relative; margin: 0; border-radius: calc(var(--radius) + 6px); overflow: hidden; border: 1px solid var(--line); background: var(--deep); }
-.showcase img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; transform: scale(1.06); transition: transform 1.8s var(--ease-out); }
-.showcase.in img, .no-js .showcase img { transform: scale(1); }
-.showcase figcaption {
-  position: absolute; left: 0; right: 0; bottom: 0;
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px;
-  padding: 60px 24px 20px;
-  background: linear-gradient(transparent, rgb(6 10 13 / .85));
-  font-size: 14px; color: var(--soft);
-}
-.showcase figcaption b { color: var(--ink); font-weight: 600; font-size: 16px; }
-.thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
-@media (max-width: 700px) { .thumbs { grid-template-columns: repeat(2, 1fr); } }
-.thumbs figure { margin: 0; }
-.thumbs .img { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-.thumbs img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .8s var(--ease-out); }
-.thumbs figure:hover img { transform: scale(1.05); }
-.thumbs figcaption { margin-top: 8px; color: var(--dim); font-size: 14px; }
-
 /* ---------- FAQ ---------- */
 .faq { max-width: 820px; margin-inline: auto; border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }

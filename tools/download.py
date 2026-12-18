@@ -1,21 +1,20 @@
 from partials import *
 
-def dl(id_, rel, name, sub, text, specs, file, i):
+def dl(id_, rel, name, sub, text, specs, i):
     li = ''.join(f'<li><span>{k}</span><span>{v}</span></li>' for k, v in specs)
     return f'''<article class="card edition reveal" id="{id_}" style="--i:{i}">
 <h3><span class="rel {rel.lower()}">{rel}</span> {name}<small>{sub}</small></h3>
 <p>{text}</p>
 <ul class="specs">{li}</ul>
-<div class="btns"><a class="btn btn-primary" href="{RELEASES}" rel="noopener">{ICON['download']}Download ISO</a></div>
-<p class="file">{file}</p>
+<div class="btns"><a class="btn btn-primary" href="{RELEASES}" rel="noopener">{ICON['download']}Download</a></div>
 </article>'''
 
 body = f'''<section class="page-head">
 <div class="wrap">
 <span class="eyebrow">Download</span>
 <h1>Get Raynux</h1>
-<p>Each edition is one bootable ISO for 64-bit x86 PCs (amd64 / x86_64). Write it to a USB stick, boot from it, and install.</p>
-<div class="notice" role="note">{ICON['info']}<p><b>Raynux is in early development.</b> The ISOs build and the desktop editions boot to a live session, but installing is still being tested. Try it in a virtual machine or on a spare disk first.</p></div>
+<p>Pick an edition, put it on a USB stick, and start your computer from it. Raynux runs on most 64-bit PCs.</p>
+<div class="notice" role="note">{ICON['info']}<p><b>Raynux is still new.</b> It’s a good idea to try it on a spare computer or in a virtual machine before installing it on your main one.</p></div>
 </div>
 </section>
 
@@ -23,18 +22,15 @@ body = f'''<section class="page-head">
 <div class="wrap">
 <h2 class="sr-only" id="pick-h">Choose an edition</h2>
 <div class="editions">
-{dl('desktop-debian', 'Stable', 'Desktop', 'Based on Debian 13 “trixie”',
-    'Debloated KDE Plasma 6 on Debian 13 “trixie”. Boots to a live session with an “Install Raynux” icon.',
-    [('Desktop', 'KDE Plasma 6'), ('Installer', 'Calamares'), ('Architecture', 'amd64')],
-    'raynux-desktop-debian-amd64.hybrid.iso', 0)}
+{dl('desktop-debian', 'Stable', 'Desktop', 'Based on Debian',
+    'A calm, dependable desktop. The best choice for most people.',
+    [('Desktop', 'KDE Plasma'), ('Try before installing', 'Yes'), ('Best for', 'Everyday use')], 0)}
 {dl('desktop-arch', 'Rolling', 'Desktop', 'Based on Arch Linux',
-    'The same curated desktop on Arch Linux, with new kernels, Plasma and apps as soon as Arch ships them.',
-    [('Desktop', 'KDE Plasma 6'), ('Installer', 'Calamares'), ('Architecture', 'x86_64')],
-    'raynux-desktop-arch-*.iso', 1)}
-{dl('server', 'Stable', 'Server', 'Based on Debian 13 “trixie”',
-    'Headless Debian with SSH, ufw and sysctl hardening. Installs with the Debian installer and a Raynux preseed.',
-    [('Desktop', 'None'), ('Installer', 'Debian installer'), ('Architecture', 'amd64')],
-    'raynux-server-debian-amd64.hybrid.iso', 2)}
+    'The same desktop, always up to date with the latest software.',
+    [('Desktop', 'KDE Plasma'), ('Try before installing', 'Yes'), ('Best for', 'Newer hardware')], 1)}
+{dl('server', 'Stable', 'Server', 'Based on Debian',
+    'A minimal, secure server with no desktop.',
+    [('Desktop', 'None'), ('Try before installing', 'No'), ('Best for', 'Servers and VPSs')], 2)}
 </div>
 </div>
 </section>
@@ -42,25 +38,24 @@ body = f'''<section class="page-head">
 <section class="section" id="verify" aria-labelledby="verify-h">
 <div class="wrap">
 <div class="section-head reveal">
-<span class="eyebrow">Before you boot</span>
-<h2 id="verify-h">Three steps to a running system</h2>
+<span class="eyebrow">Next steps</span>
+<h2 id="verify-h">From download to desktop</h2>
 </div>
 <div class="dl-steps">
 <article class="card reveal" style="--i:0">
-<h3>Verify the download</h3>
-<p>Each ISO comes with a <code>SHA256SUMS</code> file. Put both in one folder and check them:</p>
-<div class="code"><pre><span class="p">$ </span>sha256sum -c SHA256SUMS --ignore-missing</pre></div>
-<p>You should see <code>OK</code> next to the ISO’s name.</p>
+<h3>Put it on a USB stick</h3>
+<p>Use a free tool like balenaEtcher or Rufus to copy the download onto a USB stick. This erases whatever is on the stick.</p>
+<p><a href="/docs#usb">How to make the USB stick</a></p>
 </article>
 <article class="card reveal" style="--i:1">
-<h3>Write it to USB</h3>
-<p>Use any tool that writes raw disk images, such as GNOME Disks, Ventoy or balenaEtcher, or <code>dd</code> on Linux. This erases the USB stick.</p>
-<p><a href="/docs#usb">How to write the USB stick</a></p>
+<h3>Start from the USB stick</h3>
+<p>Restart your computer and choose the USB stick from its boot menu. The desktop editions let you try Raynux first.</p>
+<p><a href="/docs#desktop">How to start from USB</a></p>
 </article>
 <article class="card reveal" style="--i:2">
-<h3>Boot and install</h3>
-<p>Boot from the USB stick. The desktop editions open a live Plasma session to try first; the server ISO goes straight to its installer menu.</p>
-<p><a href="/docs#desktop">Read the install guide</a></p>
+<h3>Install</h3>
+<p>When you’re ready, open the installer and follow the steps. It takes a few minutes.</p>
+<p><a href="/docs">Read the install guide</a></p>
 </article>
 </div>
 </div>
@@ -76,13 +71,12 @@ body = f'''<section class="page-head">
 <table>
 <thead><tr><th scope="col"></th><th scope="col">Stable Desktop</th><th scope="col">Rolling Desktop</th><th scope="col">Stable Server</th></tr></thead>
 <tbody>
-<tr><td>Identifies as</td><td>Raynux Stable 13</td><td>Raynux Rolling</td><td>Raynux Stable 13</td></tr>
-<tr><td>Package manager</td><td><code>apt</code></td><td><code>pacman</code></td><td><code>apt</code></td></tr>
-<tr><td>Automatic updates</td><td>Security updates daily</td><td>Full upgrade daily, on AC power</td><td>Security updates daily</td></tr>
-<tr><td>Firefox</td><td>Firefox ESR</td><td>Firefox</td><td>—</td></tr>
-<tr><td>Text editor</td><td>KWrite</td><td>Kate (includes KWrite)</td><td>—</td></tr>
-<tr><td>Disk encryption</td><td>LUKS, in the installer</td><td>LUKS, in the installer</td><td>Debian installer options</td></tr>
-<tr><td>Firewall</td><td>ufw + Plasma firewall settings</td><td>ufw + Plasma firewall settings</td><td>ufw, incoming denied except SSH</td></tr>
+<tr><td>Based on</td><td>Debian</td><td>Arch Linux</td><td>Debian</td></tr>
+<tr><td>New software</td><td>Tested and steady</td><td>As soon as it’s out</td><td>Tested and steady</td></tr>
+<tr><td>Automatic updates</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Desktop and apps</td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>Disk encryption</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Firewall</td><td>Yes</td><td>Yes</td><td>On by default</td></tr>
 </tbody>
 </table>
 </div>
@@ -94,11 +88,11 @@ body = f'''<section class="page-head">
 <div class="cta reveal">
 {mark('bgmark')}
 <div>
-<h2>Build it yourself</h2>
-<p>Every package and ISO builds from one repository, in containers. The README has the commands for Debian packages, both Debian ISOs and the Arch repository and ISO.</p>
+<h2>Prefer to build it yourself?</h2>
+<p>Raynux is open source. Everything you need to build it is on GitHub.</p>
 </div>
 <div class="btns">
-<a class="btn" href="{REPO}#building" rel="noopener">{ICON['code']}Build from source</a>
+<a class="btn" href="{REPO}" rel="noopener">{ICON['code']}View on GitHub</a>
 <a class="btn" href="{REPO}/releases" rel="noopener">All releases</a>
 </div>
 </div>
@@ -106,5 +100,5 @@ body = f'''<section class="page-head">
 </section>'''
 
 HTML = page(title='Download', path='/download', page_key='download',
-            desc='Download Raynux Desktop (Stable or Rolling) or Raynux Server. Bootable ISOs for 64-bit PCs, with SHA-256 checksums.',
+            desc='Download Raynux: Stable Desktop, Rolling Desktop or Stable Server, for 64-bit PCs.',
             body=body)

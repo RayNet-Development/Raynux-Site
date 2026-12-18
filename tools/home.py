@@ -14,10 +14,10 @@ def edition(rel, name, sub, text, specs, i):
 def faq(q, a):
     return f'<details><summary>{q}<span class="pm" aria-hidden="true"></span></summary><div class="answer">{a}</div></details>'
 
-IN = ['Plasma 6', 'SDDM', 'Dolphin', 'Konsole', 'KWrite / Kate', 'Ark', 'Gwenview', 'Okular',
-      'Firefox', 'PipeWire', 'NetworkManager', 'Bluetooth', 'Firewall (ufw)', 'System Settings', 'About this System']
-OUT = ['Discover', 'KMail &amp; Kontact', 'Akonadi', 'KDE Connect', 'Welcome wizard', 'Games', 'Office suite',
-       'Telemetry', 'popularity-contest', 'File indexing (off)']
+IN = ['Plasma desktop', 'File manager', 'Terminal', 'Text editor', 'Archive manager', 'Image viewer',
+      'Document viewer', 'Firefox', 'Wi-Fi and Bluetooth', 'Sound', 'Firewall', 'System Settings']
+OUT = ['App store', 'Email and calendar suite', 'Phone sync', 'Welcome wizard', 'Games', 'Office suite',
+       'Telemetry', 'Background file indexing']
 
 body = f'''<section class="hero">
 <div class="rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -28,12 +28,12 @@ body = f'''<section class="hero">
 <span class="by">By RayNet</span>
 </h1>
 <p class="lead">Linux with nothing you didn’t ask for.</p>
-<p class="sub">A stripped-back KDE Plasma desktop on Debian or Arch, and a hardened Debian server. No telemetry, no preinstalled extras, and updates that install themselves.</p>
+<p class="sub">A clean, lightweight desktop and a secure server, with no tracking, no clutter and updates that look after themselves.</p>
 <div class="btns">
 <a class="btn btn-primary" href="/download">{ICON['download']}Download Raynux</a>
 <a class="btn" href="/docs">{ICON['book']}Install guide</a>
 </div>
-<p class="meta">Free and open source · GPL-3.0-or-later · <a href="{REPO}" rel="noopener">Source on GitHub</a></p>
+<p class="meta">Free and open source · <a href="{REPO}" rel="noopener">Source on GitHub</a></p>
 </div>
 </section>
 
@@ -41,19 +41,19 @@ body = f'''<section class="hero">
 <div class="wrap">
 <div class="section-head reveal">
 <span class="eyebrow">Editions</span>
-<h2 id="editions-h">Three editions, two bases</h2>
-<p>Pick the release model you want. Stable editions follow Debian 13 “trixie”; Rolling follows Arch Linux.</p>
+<h2 id="editions-h">Pick your edition</h2>
+<p>Stable editions change slowly and stay out of your way. Rolling gets the newest software as soon as it’s out.</p>
 </div>
 <div class="editions">
-{edition('Stable', 'Desktop', 'Based on Debian 13 “trixie”',
-  'The debloated Plasma 6 desktop on Debian stable. Changes slowly, gets security updates every day.',
-  [('Desktop', 'KDE Plasma 6'), ('Installer', 'Calamares'), ('Updates', 'Security updates, daily')], 0)}
+{edition('Stable', 'Desktop', 'Based on Debian',
+  'A calm, dependable desktop for everyday use. It changes slowly and keeps itself secure.',
+  [('Desktop', 'KDE Plasma'), ('Updates', 'Automatic'), ('Best for', 'Most people')], 0)}
 {edition('Rolling', 'Desktop', 'Based on Arch Linux',
-  'The same curated desktop on Arch, with the newest kernel, Plasma and apps as soon as they ship.',
-  [('Desktop', 'KDE Plasma 6'), ('Installer', 'Calamares'), ('Updates', 'Full upgrade, daily')], 1)}
-{edition('Stable', 'Server', 'Based on Debian 13 “trixie”',
-  'A headless Debian base with SSH, a firewall and kernel hardening set up before your first login.',
-  [('Desktop', 'None (headless)'), ('Installer', 'Debian installer'), ('Updates', 'Security updates, daily')], 2)}
+  'The same desktop, always up to date with the latest apps, drivers and features.',
+  [('Desktop', 'KDE Plasma'), ('Updates', 'Automatic'), ('Best for', 'Newer hardware, enthusiasts')], 1)}
+{edition('Stable', 'Server', 'Based on Debian',
+  'A minimal server that’s locked down from the moment it’s installed.',
+  [('Desktop', 'None'), ('Updates', 'Automatic'), ('Best for', 'Servers and VPSs')], 2)}
 </div>
 </div>
 </section>
@@ -62,22 +62,22 @@ body = f'''<section class="hero">
 <div class="wrap">
 <div class="section-head reveal">
 <span class="eyebrow">Debloated</span>
-<h2 id="debloated-h">What “debloated” means here</h2>
-<p>Raynux leaves out the parts you didn’t ask for. Everything that’s left is something you’d install anyway.</p>
+<h2 id="debloated-h">Only what you need</h2>
+<p>Raynux leaves out the extras, so your system stays fast, quiet and easy to understand.</p>
 </div>
 <div class="features">
-{feature('layers', 'Only the essentials', 'Plasma is built from <code>plasma-desktop</code> and a short curated list, never the full meta-packages. Debian installs skip recommends.', 0)}
-{feature('eye-off', 'No telemetry', 'KDE feedback is switched off system-wide, Firefox telemetry and studies are disabled by policy, and the installer makes no GeoIP lookups.', 1)}
-{feature('box', 'Flatpak and Snap, if you want them', 'Neither is preinstalled and neither is blocked. <code>raynux-flatpak</code> adds Flathub and Discover; <code>raynux-snap</code> adds snapd.', 2)}
-{feature('refresh', 'Updates without an app store', 'Stable editions apply security updates daily. Rolling runs <code>raynux-update</code> on a daily timer, only when you’re on AC power.', 3)}
-{feature('shield', 'Hardened server defaults', 'Root SSH login is off, the firewall denies everything incoming except SSH, and conservative kernel and network sysctls are applied.', 4)}
-{feature('lock', 'Encrypted installs', 'The desktop installer offers full-disk encryption with LUKS, and the boot splash asks for your passphrase.', 5)}
+{feature('layers', 'Just the essentials', 'A small set of apps that covers the basics. Add anything else you want, whenever you want.', 0)}
+{feature('eye-off', 'No tracking', 'Nothing on your system reports back. Telemetry is switched off everywhere, including in the browser.', 1)}
+{feature('box', 'Your choice of apps', 'Want an app store? Flatpak and Snap are one install away. Nothing is forced on you, and nothing is blocked.', 2)}
+{feature('refresh', 'Updates that take care of themselves', 'Raynux keeps itself up to date in the background, so you don’t have to think about it.', 3)}
+{feature('shield', 'Secure by default', 'The server edition comes locked down, with a firewall and safe settings already in place.', 4)}
+{feature('lock', 'Encryption built in', 'Protect your files by encrypting your whole disk, right from the installer.', 5)}
 </div>
 <div class="cta cta-after reveal">
 {mark('bgmark')}
 <div>
-<h2>Try Raynux in a live session</h2>
-<p>Boot a desktop ISO from USB to try Plasma before you install. Nothing touches your disk until you start the installer.</p>
+<h2>Try it before you install</h2>
+<p>Start Raynux from a USB stick and look around. Nothing changes on your computer until you choose to install.</p>
 </div>
 <div class="btns">
 <a class="btn btn-primary" href="/download">{ICON['download']}Download</a>
@@ -91,40 +91,20 @@ body = f'''<section class="hero">
 <div class="wrap">
 <div class="section-head reveal">
 <span class="eyebrow">The desktop</span>
-<h2 id="box-h">In the box, and left out</h2>
-<p>Both desktop editions ship the same short list of apps. File indexing (Baloo) is off by default.</p>
+<h2 id="box-h">What’s in the box</h2>
+<p>Everything you need on day one, and nothing you’ll want to uninstall.</p>
 </div>
 <div class="split">
 <div class="card box reveal" style="--i:0">
 <h3><span class="dot"></span>Included</h3>
-<p>Enough for a working desktop on first boot.</p>
+<p>Ready to use from the first boot.</p>
 <ul class="chips">{''.join(f'<li>{x}</li>' for x in IN)}</ul>
 </div>
 <div class="card box out reveal" style="--i:1">
-<h3><span class="dot"></span>Not included</h3>
-<p>Everything here is still available from the repositories.</p>
+<h3><span class="dot"></span>Left out</h3>
+<p>Still easy to install if you want them.</p>
 <ul class="chips">{''.join(f'<li>{x}</li>' for x in OUT)}</ul>
 </div>
-</div>
-</div>
-</section>
-
-<section class="section" aria-labelledby="look-h">
-<div class="wrap">
-<div class="section-head reveal">
-<span class="eyebrow">The look</span>
-<h2 id="look-h">Sea and sky</h2>
-<p>The Raynux wallpaper and colours carry from the boot menu through the login screen to the desktop. Four more wallpapers come in <code>raynux-wallpapers-extra</code>.</p>
-</div>
-<figure class="showcase">
-<img src="/assets/img/wallpaper.webp" width="1600" height="1066" alt="The default Raynux wallpaper: the RayNet logo above a calm sea, with mountains on the horizon under an overcast sky." loading="lazy" decoding="async">
-<figcaption><b>Default wallpaper</b><span>Login screen, lock screen, installer, GRUB</span></figcaption>
-</figure>
-<div class="thumbs">
-<figure class="reveal" style="--i:0"><div class="img"><img src="/assets/img/rays.webp" width="960" height="540" alt="Rays: soft beams of light on deep teal" loading="lazy" decoding="async"></div><figcaption>Rays</figcaption></figure>
-<figure class="reveal" style="--i:1"><div class="img"><img src="/assets/img/tide.webp" width="960" height="540" alt="Tide: layered waves in teal tones" loading="lazy" decoding="async"></div><figcaption>Tide</figcaption></figure>
-<figure class="reveal" style="--i:2"><div class="img"><img src="/assets/img/ridges.webp" width="960" height="540" alt="Ridges: stacked mountain ridges in blue" loading="lazy" decoding="async"></div><figcaption>Ridges</figcaption></figure>
-<figure class="reveal" style="--i:3"><div class="img"><img src="/assets/img/mist.webp" width="960" height="540" alt="Mist: a light, misty variant" loading="lazy" decoding="async"></div><figcaption>Mist (light)</figcaption></figure>
 </div>
 </div>
 </section>
@@ -136,17 +116,16 @@ body = f'''<section class="hero">
 <h2 id="faq-h">Frequently asked</h2>
 </div>
 <div class="faq reveal">
-{faq('Which edition should I pick?', '<p>For a desktop that changes rarely and just keeps working, pick <strong>Stable Desktop</strong>. If you want the newest kernel, Plasma and drivers, pick <strong>Rolling Desktop</strong>. For a headless machine or a VPS, pick <strong>Stable Server</strong>.</p>')}
-{faq('Is Raynux affiliated with Debian or Arch Linux?', '<p>No. Raynux is an independent project based on Debian and on Arch Linux. It is not affiliated with or endorsed by either project, and uses neither project’s logos.</p>')}
-{faq('Will software made for Debian or Arch work?', '<p>Yes. Installed systems identify as <code>raynux</code> with <code>ID_LIKE=debian</code> or <code>ID_LIKE=arch</code>, so tools that look for the base distribution keep working, and you use the normal <code>apt</code> or <code>pacman</code> repositories.</p>')}
-{faq('Can I install Flatpak, Snap or Discover?', '<p>Yes. Nothing is pinned or blocked. Install <code>raynux-flatpak</code> for Flatpak, Flathub and Discover (which then also works as a graphical updater), or <code>raynux-snap</code> for snapd.</p>')}
-{faq('Does Raynux collect any data?', '<p>No. KDE’s user feedback is disabled system-wide, Firefox telemetry and studies are turned off by policy, popularity-contest is never installed, and the installer does no GeoIP lookups and has no log upload.</p>')}
-{faq('Why does my firmware boot menu say “debian”?', '<p>On Stable Desktop, the installer puts GRUB in <code>/EFI/debian</code>, because Debian’s Secure Boot-signed GRUB expects that path. The GRUB menu itself shows Raynux.</p>')}
-{faq('Is Raynux ready for everyday use?', '<p>Raynux is young. All three ISOs build automatically, and both desktop ISOs boot to a live Plasma session. Installing from the ISOs is still being tested, so try it in a virtual machine or on a spare disk first, and <a href="{REPO}/issues" rel="noopener">report what you find</a>.</p>')}
+{faq('Which edition should I pick?', '<p>Most people should pick <strong>Stable Desktop</strong>. Choose <strong>Rolling Desktop</strong> if you want the newest software, or <strong>Stable Server</strong> for a server.</p>')}
+{faq('Is Raynux part of Debian or Arch Linux?', '<p>No. Raynux is an independent project built on top of them. It isn’t affiliated with or endorsed by either.</p>')}
+{faq('Can I still use apps made for Debian or Arch?', '<p>Yes. Raynux works with the same software and package sources as the system it’s based on.</p>')}
+{faq('Can I get an app store?', '<p>Yes. Raynux doesn’t include one, but you can add Flatpak (with the Discover app store) or Snap with a single install.</p>')}
+{faq('Does Raynux collect any data?', '<p>No. Raynux doesn’t track you, and telemetry is turned off in the desktop and the browser.</p>')}
+{faq('Is Raynux ready for everyday use?', '<p>Not quite yet. Raynux is still new and the installer is being tested. Try it on a spare computer or in a virtual machine first, and <a href="{REPO}/issues" rel="noopener">let us know</a> how it goes.</p>')}
 </div>
 </div>
 </section>'''
 
 HTML = page(title='Raynux', path='/', page_key='home',
-            desc='Raynux is a debloated Linux distribution by RayNet: a minimal KDE Plasma desktop on Debian or Arch, and a hardened Debian server. No telemetry.',
+            desc='Raynux is a debloated Linux distribution by RayNet: a clean desktop and a secure server, with no tracking and automatic updates.',
             body=body)

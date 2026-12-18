@@ -1,8 +1,7 @@
 from partials import *
 
-TOC = [('choose', 'Choose an edition'), ('verify', 'Download and verify'), ('usb', 'Make a bootable USB'),
-       ('desktop', 'Install a desktop edition'), ('server', 'Install the server edition'),
-       ('updates', 'Updates'), ('apps', 'Flatpak and Snap'), ('tweaks', 'Useful tweaks'), ('help', 'Getting help')]
+TOC = [('choose', 'Choose an edition'), ('usb', 'Make a USB stick'), ('desktop', 'Install the desktop'),
+       ('server', 'Install the server'), ('updates', 'Updates'), ('apps', 'Getting more apps'), ('help', 'Getting help')]
 
 toc = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in TOC)
 
@@ -19,7 +18,7 @@ body = f'''<section class="page-head">
 <div class="wrap">
 <span class="eyebrow">Install guide</span>
 <h1>Installing Raynux</h1>
-<p>From download to first boot, for all three editions.</p>
+<p>From download to your new desktop, step by step.</p>
 </div>
 </section>
 
@@ -30,105 +29,71 @@ body = f'''<section class="page-head">
 </nav>
 <article class="prose">
 {sec(1, 'choose', 'Choose an edition', f"""
-<p>All three editions are for 64-bit x86 PCs. They differ in the base they follow and whether they have a desktop.</p>
 <div class="edition-pick">
-<div><b>Stable Desktop</b><span>Debian 13. Changes slowly; security updates install daily.</span></div>
-<div><b>Rolling Desktop</b><span>Arch Linux. The newest kernel, Plasma and apps, upgraded daily.</span></div>
-<div><b>Stable Server</b><span>Debian 13, headless. SSH, firewall and hardening are on from the first boot.</span></div>
+<div><b>Stable Desktop</b><span>Calm and dependable. The best choice for most people.</span></div>
+<div><b>Rolling Desktop</b><span>The same desktop, always with the latest software.</span></div>
+<div><b>Stable Server</b><span>A secure server with no desktop.</span></div>
 </div>
-<p>Not sure? Start with <strong>Stable Desktop</strong>. Both desktop editions look and work the same.</p>
+<p>Not sure? Go with <strong>Stable Desktop</strong>. Then grab it from the <a href="/download">download page</a>.</p>
 """)}
 
-{sec(2, 'verify', 'Download and verify', f"""
-<p>Get the ISO for your edition from the <a href="/download">download page</a>, together with its <code>SHA256SUMS</code> file. Then check that the download is intact:</p>
-{code(f"{c('Linux: in the folder that holds the ISO and SHA256SUMS')}\n{P}sha256sum -c SHA256SUMS --ignore-missing")}
-<p>On Windows, run <code>Get-FileHash .\\raynux-*.iso</code> in PowerShell and compare the result with the line in <code>SHA256SUMS</code>. On macOS, use <code>shasum -a 256</code>.</p>
-""")}
-
-{sec(3, 'usb', 'Make a bootable USB', f"""
-<p>You need a USB stick of at least 4 GB. <strong>Writing the ISO erases everything on it.</strong></p>
-<h3>With a graphical tool</h3>
-<p>Any tool that writes raw disk images works: GNOME Disks (“Restore Disk Image”), KDE ISO Image Writer, balenaEtcher or Rufus (choose DD mode if it asks). You can also copy the ISO onto a Ventoy stick.</p>
-<h3>With dd on Linux</h3>
-<p>Find the stick’s device name first, and check it twice: <code>dd</code> overwrites whatever you point it at.</p>
-{code(f"{P}lsblk\n{c('replace /dev/sdX with your USB stick, not a partition like /dev/sdX1')}\n{P}sudo dd if=raynux-desktop-debian-amd64.hybrid.iso of=/dev/sdX bs=4M status=progress oflag=sync")}
-<div class="callout"><b>Trying it in a VM first?</b> Skip the USB stick and attach the ISO as a virtual CD/DVD drive in GNOME Boxes, virt-manager or VirtualBox. Give the VM at least 2 CPUs, 4 GB of memory and a 25 GB disk, and enable EFI if you can.</div>
-""")}
-
-{sec(4, 'desktop', 'Install a desktop edition', f"""
-<p>Both desktop editions use the same installer, Calamares, and the same steps.</p>
+{sec(2, 'usb', 'Make a USB stick', f"""
+<p>You’ll need a USB stick of 4 GB or more. <strong>Everything on it will be erased.</strong></p>
 <ol class="steps">
-<li><strong>Boot from the USB stick.</strong> Open your PC’s boot menu (often F12, F11, F8 or Esc right after power-on) and choose the stick. From the Raynux boot menu, pick the default entry.</li>
-<li><strong>Try the live session.</strong> You land on a Plasma desktop, logged in as the <code>live</code> user. Nothing is written to your disk yet, so check that Wi-Fi, sound and your display work.</li>
-<li><strong>Open “Install Raynux”</strong> from the desktop icon or the application launcher.</li>
-<li><strong>Welcome, Location and Keyboard.</strong> Choose your language, time zone and keyboard layout. The installer does not look up your location online.</li>
-<li><strong>Partitions.</strong> Erase a disk, install alongside another system, or partition manually. Tick <strong>Encrypt system</strong> for full-disk encryption with LUKS.</li>
-<li><strong>Users.</strong> Create your account and password.</li>
-<li><strong>Summary.</strong> Check everything, then click <strong>Install</strong>. When it finishes, restart and remove the USB stick.</li>
+<li>Install a free tool like <strong>balenaEtcher</strong> (Windows, macOS, Linux) or <strong>Rufus</strong> (Windows).</li>
+<li>Choose the Raynux file you downloaded, then choose your USB stick.</li>
+<li>Click <strong>Flash</strong> or <strong>Start</strong> and wait for it to finish.</li>
 </ol>
-<div class="callout"><b>Firmware entry says “debian”?</b> That’s expected on Stable Desktop: GRUB is installed to <code>/EFI/debian</code> so Debian’s Secure Boot-signed bootloader works. The GRUB menu itself says Raynux.</div>
-<div class="callout warn"><b>Early release.</b> Installing from the ISOs is still being tested. Back up anything important before you install on real hardware.</div>
+<div class="callout"><b>Want to try it in a virtual machine?</b> Skip the USB stick and open the downloaded file in an app like VirtualBox or GNOME Boxes.</div>
 """)}
 
-{sec(5, 'server', 'Install the server edition', f"""
-<p>The server ISO uses the Debian installer with a Raynux preseed. The preseed only answers Raynux-specific questions, so the installer never wipes a disk without asking.</p>
+{sec(3, 'desktop', 'Install the desktop', f"""
 <ol class="steps">
-<li><strong>Boot the ISO</strong> and choose <strong>Install</strong> from the boot menu. <strong>Rescue mode</strong> gives you a recovery shell for an existing system.</li>
-<li><strong>Answer the installer’s questions:</strong> language, keyboard, time zone, hostname, your user account, and partitioning.</li>
-<li><strong>Reboot</strong> into your new server and log in over SSH with the account you created.</li>
+<li><strong>Start from the USB stick.</strong> Plug it in, restart, and press the boot menu key as your computer starts (usually F12, F11 or Esc). Choose the USB stick.</li>
+<li><strong>Look around.</strong> Raynux opens straight to a desktop you can try. Nothing on your computer changes yet, so check that Wi-Fi and sound work.</li>
+<li><strong>Open “Install Raynux”</strong> from the desktop.</li>
+<li><strong>Follow the steps.</strong> Pick your language, time zone and keyboard, choose where to install, and create your account. Tick <strong>Encrypt system</strong> if you want to protect your files with a password.</li>
+<li><strong>Restart</strong> when it’s done, and remove the USB stick.</li>
 </ol>
-<h3>What’s already set up</h3>
-<ul>
-<li>OpenSSH with root login disabled. Password login stays on until you add a key.</li>
-<li>The <code>ufw</code> firewall, denying all incoming connections except SSH.</li>
-<li>Daily security updates with <code>unattended-upgrades</code>.</li>
-<li>Conservative kernel and network hardening in <code>/etc/sysctl.d/90-raynux-hardening.conf</code>.</li>
-</ul>
-<h3>Switch SSH to keys only</h3>
-<p>From your own computer, copy your key to the server, then turn off password logins:</p>
-{code(f"{P}ssh-copy-id you@your-server\n{c('on the server:')}\n{P}echo 'PasswordAuthentication no' | sudo tee /etc/ssh/sshd_config.d/10-local.conf\n{P}sudo systemctl reload ssh")}
-<p>Files in <code>sshd_config.d</code> are read in order and the first value wins, so <code>10-local.conf</code> overrides the Raynux defaults in <code>50-raynux.conf</code>.</p>
-<h3>Open a port</h3>
-{code(f"{P}sudo ufw allow 443/tcp\n{P}sudo ufw status")}
+<div class="callout warn"><b>Back up first.</b> Raynux is still new, so save anything important before installing on a computer you rely on.</div>
 """)}
 
-{sec(6, 'updates', 'Updates', f"""
-<h3>Stable (Desktop and Server)</h3>
-<p><code>unattended-upgrades</code> installs security updates every day. For everything else, use apt as usual:</p>
-{code(f"{P}sudo apt update && sudo apt full-upgrade")}
-<h3>Rolling (Desktop)</h3>
-<p><code>raynux-update.timer</code> runs a full upgrade once a day, but only when the computer is on AC power. It also updates system Flatpaks if Flatpak is installed. To upgrade now, or to see what’s pending:</p>
-{code(f"{P}sudo raynux-update\n{P}raynux-update --check")}
-<p>Choose how the timer behaves in <code>/etc/raynux/update.conf</code>:</p>
-{code(f"{c('install (default): download and install, download: download only, off: do nothing')}\nRAYNUX_UPDATE_MODE=install")}
-<div class="callout"><b>Reboot soon after a kernel update.</b> Arch removes the running kernel’s modules, so hardware that needs a module that isn’t loaded yet may not work until you restart.</div>
+{sec(4, 'server', 'Install the server', f"""
+<ol class="steps">
+<li><strong>Start from the USB stick</strong> (or attach the file to your VPS) and choose <strong>Install</strong>.</li>
+<li><strong>Answer the questions:</strong> language, time zone, a name for the server, your account and which disk to use.</li>
+<li><strong>Restart</strong> and connect over SSH with the account you created.</li>
+</ol>
+<p>The server comes ready to go: a firewall is on, only SSH is let in, and security updates install automatically.</p>
+<h3>Recommended: log in with a key</h3>
+<p>Keys are safer than passwords. From your own computer, run:</p>
+{code(f"{P}ssh-copy-id you@your-server")}
+<p>Once that works, you can turn password logins off on the server:</p>
+{code(f"{P}echo 'PasswordAuthentication no' | sudo tee /etc/ssh/sshd_config.d/10-local.conf\n{P}sudo systemctl reload ssh")}
+<h3>Let other traffic in</h3>
+<p>Running a website? Open the port it needs, for example:</p>
+{code(f"{P}sudo ufw allow 443/tcp")}
 """)}
 
-{sec(7, 'apps', 'Flatpak and Snap', f"""
-<p>Neither is preinstalled, and neither is blocked. Raynux has two opt-in packages in its own repository:</p>
-<ul>
-<li><code>raynux-flatpak</code>: Flatpak, the Flathub remote (system-wide), and Discover with its Flatpak backend. Discover then also works as a graphical updater.</li>
-<li><code>raynux-snap</code>: snapd.</li>
-</ul>
+{sec(5, 'updates', 'Updates', f"""
+<p>Raynux updates itself in the background, so there’s nothing you need to do. If you’d like to update right away:</p>
+{code(f"{c('Stable')}\n{P}sudo apt update && sudo apt full-upgrade\n{c('Rolling')}\n{P}sudo raynux-update")}
+<div class="callout"><b>On Rolling,</b> restart soon after a big update so everything keeps working smoothly.</div>
+""")}
+
+{sec(6, 'apps', 'Getting more apps', f"""
+<p>Raynux doesn’t come with an app store, but you can add one in a single step. This installs Flatpak and the Discover app store:</p>
 {code(f"{c('Stable')}\n{P}sudo apt install raynux-flatpak\n{c('Rolling')}\n{P}sudo pacman -S raynux-flatpak")}
+<p>Prefer Snap? Install <code>raynux-snap</code> the same way.</p>
 """)}
 
-{sec(8, 'tweaks', 'Useful tweaks', f"""
-<h3>Turn file search back on</h3>
-<p>Baloo file indexing is off by default. To turn it on, go to System Settings → Search → File Search, or run:</p>
-{code(f"{P}balooctl6 enable")}
-<h3>Check which Raynux you’re running</h3>
-{code(f"{P}cat /etc/os-release")}
-<p>You’ll see <code>NAME="Raynux Stable"</code> or <code>NAME="Raynux Rolling"</code>, with <code>ID_LIKE</code> set to <code>debian</code> or <code>arch</code>.</p>
-""")}
-
-{sec(9, 'help', 'Getting help', f"""
-<p>Found a bug, or something in this guide that doesn’t match what you see? <a href="{REPO}/issues" rel="noopener">Open an issue on GitHub</a>. For anything else, email <a href="mailto:raynet@astermail.org">raynet@astermail.org</a>.</p>
-<p>Raynux is based on Debian and Arch Linux, so most of their documentation applies too, including the Debian Administrator’s Handbook and the ArchWiki.</p>
+{sec(7, 'help', 'Getting help', f"""
+<p>Something not working, or not matching this guide? <a href="{REPO}/issues" rel="noopener">Let us know on GitHub</a>, or email <a href="mailto:raynet@astermail.org">raynet@astermail.org</a>.</p>
+<p>Because Raynux is built on Debian and Arch Linux, their guides and forums can help too.</p>
 """)}
 </article>
 </div>'''
 
 HTML = page(title='Install guide', path='/docs', page_key='docs',
-            desc='How to download, verify and install Raynux Desktop (Stable or Rolling) and Raynux Server, plus updates, Flatpak and first steps.',
+            desc='How to install Raynux, step by step: make a USB stick, install the desktop or server, and get more apps.',
             body=body)

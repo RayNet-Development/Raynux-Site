@@ -10,9 +10,8 @@ you credit RayNet, link to this license, and say whether you changed it.
 
 Not covered by this license:
 
-- The RayNet logo and the Raynux wallpapers (assets/img/, favicon.svg,
-  favicon.png, apple-touch-icon.png, og.png) are RayNet artwork. All rights
-  reserved.
+- The RayNet logo (assets/img/, favicon.svg, favicon.png,
+  apple-touch-icon.png, og.png) is RayNet artwork. All rights reserved.
 - The Hanken Grotesk font (assets/fonts/hanken-grotesk.woff2) is licensed
   under the SIL Open Font License 1.1; see assets/fonts/OFL.txt.
 

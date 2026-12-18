@@ -83,7 +83,7 @@ FOOTER = f'''<footer class="site-footer">
 </div>
 <div class="legal">
 <p>Raynux is an independent project based on Debian and Arch Linux, and is not affiliated with or endorsed by either.</p>
-<p>The RayNet logo and Raynux wallpapers are RayNet artwork.</p>
+<p>The RayNet logo is RayNet artwork.</p>
 </div>
 </div>
 </footer>'''
